@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 56" role="img" aria-label="Luz amarilla intermitente con pantalla de velocidad debajo (sin indicación)">
+  <circle cx="16" cy="16" r="9" fill="#eab308" stroke="#422006" stroke-width="2"/>
+  <circle cx="16" cy="16" r="14" fill="none" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="4" y="34" width="24" height="18" rx="3" fill="#111827" stroke="#6b7280" stroke-width="2"/>
+</svg>

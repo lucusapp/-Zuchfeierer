@@ -12,6 +12,21 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-29 (1) — Nuevo aspecto: amarillo intermitente con pantalla de velocidad debajo
+
+**Qué se hizo:** en `senales-aspectos.md` se añadió una fila nueva,
+distinta del "amarillo intermitente" simple ya existente: cuando lleva
+una pantalla de velocidad debajo, además de preanuncio de parada
+indica pasar la señal siguiente a la velocidad que marca esa pantalla.
+Se creó el icono nuevo `amarillo-intermitente-pantalla.svg` (la luz
+intermitente ya existente + una pantalla eléctrica en blanco debajo,
+sin valor fijo al ser la leyenda genérica) y se ajustó `ContentImage`
+en `DocPage.tsx` para que use el mismo tratamiento alto/ancho-automático
+que la señal con pajarita, al ser un icono compuesto más alto que
+ancho.
+
+---
+
 ## 2026-11-25 (1) — Nueva bandeja de notas (`/notas`) para dictar sin sesión abierta
 
 **Qué se hizo:** sesión aparte dedicada a resolver dos cosas no

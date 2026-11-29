@@ -100,7 +100,7 @@ function ContentImage(props: { src?: string; alt?: string }) {
     // La señal con pajarita (semáforo + pajarita debajo) es un icono
     // compuesto, mucho más alto que ancho: mismo tratamiento que los
     // paneles de velocidad apilados.
-    const esSenalConPajarita = /senal-con-pajarita/.test(props.src)
+    const esSenalConPajarita = /senal-con-pajarita|amarillo-intermitente-pantalla/.test(props.src)
     const claseIcono = esCambioCanal
       ? 'inline-block align-middle h-7 w-auto'
       : esVelocidadApilada || esSenalConPajarita
