@@ -12,6 +12,24 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-29 (3) — Corrección: la pantalla va con amarillo fijo, no intermitente
+
+**Qué se hizo:** el usuario corrigió que la fila de "preanuncio con
+pantalla" usaba el icono de amarillo **intermitente**, cuando en
+realidad es amarillo **fijo** el que lleva la pantalla de velocidad
+debajo. Se creó el icono correcto `amarillo-fijo-pantalla.svg`
+(sustituye a `amarillo-intermitente-pantalla.svg`, que queda sin usar)
+y se actualizó el texto al literal exacto que dio el usuario: "Ordena:
+no exceder la velocidad en km/h que indique el número de la pantalla
+al pasar por la señal siguiente, salvo que ésta última ordene vía
+libre o vía libre condicional (no contabilizándose a estos efectos las
+señales de retroceso)." Se generalizó el regex de `ContentImage` en
+`DocPage.tsx` de `amarillo-intermitente-pantalla` a
+`amarillo-\w+-pantalla`, para cubrir cualquier variante futura de luz
+amarilla + pantalla sin tener que tocar el código de nuevo.
+
+---
+
 ## 2026-11-29 (2) — Señales de retroceso con función de indicadora de entrada
 
 **Qué se hizo:** se añadieron dos filas nuevas en `senales-aspectos.md`:

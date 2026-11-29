@@ -13,7 +13,7 @@ Iconos reutilizables para la columna "Aspecto" de las tablas de señales en cada
 | ![Rojo fijo](infraestructura/senales/rojo-fijo.svg) | Rojo fijo | Parada |
 | ![Amarillo fijo](infraestructura/senales/amarillo-fijo.svg) | Amarillo fijo | Anuncio de parada |
 | ![Amarillo intermitente](infraestructura/senales/amarillo-intermitente.svg) | Amarillo intermitente | Preanuncio de parada |
-| ![Amarillo intermitente con pantalla](infraestructura/senales/amarillo-intermitente-pantalla.svg) | Amarillo intermitente con pantalla de velocidad debajo | Preanuncio de parada. Pasar la señal siguiente a la velocidad que indica la pantalla de abajo |
+| ![Amarillo fijo con pantalla](infraestructura/senales/amarillo-fijo-pantalla.svg) | Amarillo fijo con pantalla de velocidad debajo | Ordena: no exceder la velocidad en km/h que indique el número de la pantalla al pasar por la señal siguiente, salvo que ésta última ordene vía libre o vía libre condicional (no contabilizándose a estos efectos las señales de retroceso) |
 | ![Verde fijo](infraestructura/senales/verde-fijo.svg) | Verde fijo | Vía libre |
 | ![Verde intermitente](infraestructura/senales/verde-intermitente.svg) | Verde intermitente | Vía libre condicional. No exceder los 160 km/h al pasar por la señal siguiente, salvo que esta última ordene vía libre |
 | ![Verde y amarillo](infraestructura/senales/verde-amarillo.svg) | Verde y amarillo (a la vez) | Anuncio de precaución |
