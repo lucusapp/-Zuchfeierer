@@ -12,6 +12,16 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-29 (4) — Texto literal del amarillo intermitente (sin pantalla)
+
+**Qué se hizo:** se actualizó el significado de "Amarillo intermitente"
+(la fila sin pantalla) al literal exacto dado por el usuario: "Ponerse
+en condiciones de parar ante la señal siguiente (no contabilizándose a
+estos efectos las señales de retroceso) o un final de vía, situados a
+corta distancia", en vez del resumen genérico "Preanuncio de parada".
+
+---
+
 ## 2026-11-29 (3) — Corrección: la pantalla va con amarillo fijo, no intermitente
 
 **Qué se hizo:** el usuario corrigió que la fila de "preanuncio con
