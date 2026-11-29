@@ -17,5 +17,7 @@ Iconos reutilizables para la columna "Aspecto" de las tablas de señales en cada
 | ![Verde fijo](infraestructura/senales/verde-fijo.svg) | Verde fijo | Vía libre |
 | ![Verde intermitente](infraestructura/senales/verde-intermitente.svg) | Verde intermitente | Vía libre condicional. No exceder los 160 km/h al pasar por la señal siguiente, salvo que esta última ordene vía libre |
 | ![Verde y amarillo](infraestructura/senales/verde-amarillo.svg) | Verde y amarillo (a la vez) | Anuncio de precaución |
+| ![Señal de retroceso: vía directa](infraestructura/senales/senal-retroceso-via-directa.svg) | Señal de retroceso con función de indicadora de entrada — dos focos blancos, uno debajo del otro | Vía directa |
+| ![Señal de retroceso: vía desviada](infraestructura/senales/senal-retroceso-via-desviada.svg) | Señal de retroceso con función de indicadora de entrada — dos focos blancos, uno al lado del otro | Vía desviada |
 
 *Pendiente de confirmar con el usuario si este repertorio coincide con el de sus líneas, o si hace falta añadir/corregir aspectos.*

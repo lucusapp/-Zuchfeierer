@@ -12,6 +12,18 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-29 (2) — Señales de retroceso con función de indicadora de entrada
+
+**Qué se hizo:** se añadieron dos filas nuevas en `senales-aspectos.md`:
+las señales de retroceso que hacen funciones de indicadora de entrada,
+con dos focos blancos — uno debajo del otro para vía directa, uno al
+lado del otro para vía desviada. Se crearon los iconos
+`senal-retroceso-via-directa.svg` y `senal-retroceso-via-desviada.svg`
+(mismo estilo de panel negro que los indicadores de entrada ya
+existentes, pero con dos focos en vez de cuatro).
+
+---
+
 ## 2026-11-29 (1) — Nuevo aspecto: amarillo intermitente con pantalla de velocidad debajo
 
 **Qué se hizo:** en `senales-aspectos.md` se añadió una fila nueva,
