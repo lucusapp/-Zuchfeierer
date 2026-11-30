@@ -12,6 +12,26 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-30 (3) — Arranca Garraf (Línea 200): procedimiento completo de la señal S2/2
+
+**Qué se hizo:** nueva estación, Garraf, sin parada. Su único punto
+documentado por ahora es la señal **S2/2** (en el montante, sin previa
+y con difícil visibilidad), con el procedimiento completo que dictó el
+usuario: la referencia es otra señal a mano derecha a la salida del
+túnel (número aún pendiente), visible a lo largo de todo el túnel; si
+esa referencia está en anuncio de parada, hay que disponerse a pasar
+el andén de viajeros a 10 km/h y buscar la señal del pescante mientras
+se supera el andén; el pescante tiene dos señales pegadas (izquierda =
+circulación banalizada, suele estar en parada; derecha = la nuestra),
+y hay que cerciorarse repetidas veces de que la nuestra permite el
+paso mientras se cruza el andén.
+
+**Pendiente:** falta la numeración de la señal de referencia a la
+salida del túnel; también sigue pendiente confirmar en El Prat si la
+frenada de E5 es respecto a S1/1A o S1/3A.
+
+---
+
 ## 2026-11-30 (2) — S2/2, S1/1A y S1/3A: más señales sin baliza previa en El Prat
 
 **Qué se hizo:** se añadieron en El Prat de Llobregat (Línea 200) la
