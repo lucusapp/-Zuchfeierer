@@ -12,6 +12,17 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-30 (2) — S2/2, S1/1A y S1/3A: más señales sin baliza previa en El Prat
+
+**Qué se hizo:** se añadieron en El Prat de Llobregat (Línea 200) la
+señal **S2/2** (final de andén, vía II, sentido par, a la izquierda) y
+la mención conjunta de las señales de salida **S1/1A** y **S1/3A** —
+las tres comparten la misma anomalía que E5: ninguna dispone de baliza
+previa. Se reutilizó el icono `atencion-punto-singular.svg` en los
+tres casos.
+
+---
+
 ## 2026-11-30 (1) — Arranca la Línea 200 (infraestructura), distinta de las líneas R de servicio
 
 **Qué se hizo:** el usuario introdujo un concepto nuevo para la app:
