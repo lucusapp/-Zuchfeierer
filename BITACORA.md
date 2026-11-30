@@ -12,6 +12,47 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-11-30 (1) — Arranca la Línea 200 (infraestructura), distinta de las líneas R de servicio
+
+**Qué se hizo:** el usuario introdujo un concepto nuevo para la app:
+distinguir **línea de servicio** (las R que ya teníamos: R15, R16,
+R17...) de **línea de infraestructura** (la numeración real de Adif/
+Renfe Infraestructuras, p. ej. la **línea 200**, Barcelona-Estació de
+França ↔ Sant Vicenç de Calders). Varias líneas de servicio confluyen
+en los mismos tramos de una línea de infraestructura, así que sus
+puntos singulares deben documentarse una vez por línea de
+infraestructura, no duplicados en cada línea de servicio. El usuario
+aclaró que esta distinción de nombres ("línea de servicio" / "línea de
+infraestructura") es terminología de trabajo que propuse yo durante la
+conversación, no necesariamente la oficial de Renfe/Adif — queda
+pendiente de confirmar o corregir si él conoce los términos reales.
+
+Se creó la estructura nueva `linea-200.md` (layout "linea", mismo
+patrón que las R) + `linea-200/el-prat-de-llobregat.md` (primera
+estación), con el primer punto singular dictado: señal **E5** (segunda
+señal de entrada, vía I, sentido impar, situada a la izquierda), que
+**no dispone de baliza previa** — una anomalía respecto al resto de
+señales documentadas, que sí llevan previa. Para marcar visualmente
+este tipo de puntos singulares/peligrosos se creó un icono nuevo,
+`atencion-punto-singular.svg` (triángulo rojo de atención con
+exclamación), pensado para reutilizarse en cualquier línea cuando haya
+algo fuera de lo normal que destacar.
+
+**Qué se decidió y por qué:** se preguntó explícitamente si crear ya
+la estructura de línea 200 o esperar a que el usuario terminara de
+explicar el plan completo de reestructuración, dado que había avisado
+de que "a lo mejor tenemos que rehacer partes de la aplicación" — el
+usuario confirmó crearla ya.
+
+**Pendiente:** el usuario mencionó una segunda referencia (el punto
+donde empezar a frenar yendo en anuncio de parada, probablemente la
+señal anterior a E5) que no confirmó por no recordarla en el momento —
+queda pendiente de que la dé la próxima vez. También queda pendiente
+el resto del plan de reestructuración entre líneas de servicio y de
+infraestructura que el usuario fue avisando que vendría.
+
+---
+
 ## 2026-11-29 (4) — Texto literal del amarillo intermitente (sin pantalla)
 
 **Qué se hizo:** se actualizó el significado de "Amarillo intermitente"

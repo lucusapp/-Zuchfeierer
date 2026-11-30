@@ -184,6 +184,21 @@
     "body": "## Paneles neumáticos\n\n- **448:** la mayoría de las llaves neumáticas están **centralizadas en un panel neumático**.\n- **470:** confirmado — el coche motor es el único con algo parecido a un panel neumático, y aun así no es completo (quedan fuera B12, llaves de puertas, B-21 y P-13, entre otras). El Ri y el Rc **no tienen panel neumático**: sus llaves están repartidas por todo el coche.\n\n## Aspecto de las llaves\n\n- En la 470 todas las llaves son **de color rojo** y **no están señalizadas de forma clara**. Hay que localizarlas con cuidado.\n\n## Dónde buscar\n\n- Para las llaves **B12** (aislamiento de la TDP hacia los cilindros de freno de cada bogie), busca el **calderín de freno** más cercano.\n\nPara el significado de cada llave (B12, 207, 202 y M6) y la limitación de velocidad de 80 km/h al condenar una valona, ver Serie 448 → Paneles y llaves de aislamiento. Según el resumen, esas reglas se aplican igual en la 470; lo que cambia es la ubicación de las llaves."
   },
   {
+    "section": "infraestructura",
+    "slug": "linea-200/el-prat-de-llobregat",
+    "title": "El Prat de Llobregat",
+    "summary": "Puntos singulares de la estación.",
+    "order": 1,
+    "tags": [
+      "Línea 200",
+      "estacion"
+    ],
+    "meta": {
+      "tipo": "estacion"
+    },
+    "body": "- **E5**\n  - ![Atención: punto singular](infraestructura/senales/atencion-punto-singular.svg) Señal — segunda señal de entrada, en **vía I**, **sentido impar**. Situada a la izquierda. ⚠️ No dispone de baliza previa."
+  },
+  {
     "section": "vehiculos",
     "slug": "serie-448/equipo-electrico",
     "title": "Equipo eléctrico",
@@ -835,6 +850,22 @@
       "tramo": "Riba-roja d'Ebre – Barcelona-Estació de França"
     },
     "body": "Toca una estación para ver sus puntos singulares. Entre estación y estación hay además un punto de **tramo**, para los puntos singulares que están en la vía pero no en ninguna estación.\n\nSentido de esta línea: **Riba-roja d'Ebre → Barcelona**.\n\nLes Borges del Camp, Riudecanyes-Botarell, Duesaigües-l'Argentera y Pradell tienen parada solo de algunos trenes de la R15, no de todos.\n\n*La línea real sigue hasta Faió-La Pobla de Massaluca; aquí se recoge solo hasta Riba-roja d'Ebre.*"
+  },
+  {
+    "section": "infraestructura",
+    "slug": "linea-200",
+    "title": "Línea 200 (Barcelona-Estació de França – Sant Vicenç de Calders)",
+    "summary": "Línea de infraestructura (distinta de las líneas de servicio R): estaciones con sus puntos singulares, tengamos parada o no.",
+    "order": 6,
+    "tags": [
+      "Línea 200",
+      "infraestructura"
+    ],
+    "meta": {
+      "layout": "linea",
+      "tramo": "Barcelona-Estació de França – Sant Vicenç de Calders"
+    },
+    "body": "Esta es una **línea de infraestructura**, distinta de las líneas de servicio (R1, R2, R15...) que circulan por ella — varias líneas de servicio confluyen en los mismos tramos de vía. Toca una estación para ver sus puntos singulares, aunque no tengamos parada en ella.\n\nSentido **par**: hacia Barcelona-Estació de França. Sentido **impar**: desde Barcelona-Estació de França.\n\nEntre Sant Vicenç de Calders y Barcelona-Estació de França, la única parada habitual (a veces) es Vilanova i la Geltrú; el resto son estaciones de paso sin parada."
   },
   {
     "section": "vehiculos",

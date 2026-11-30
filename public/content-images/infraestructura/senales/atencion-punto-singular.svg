@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Atención: punto singular a tener en cuenta">
+  <path d="M50 8 L95 88 L5 88 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="44" y="34" width="12" height="32" rx="3" fill="#ffffff"/>
+  <circle cx="50" cy="76" r="7" fill="#ffffff"/>
+</svg>
