@@ -280,6 +280,21 @@
   },
   {
     "section": "infraestructura",
+    "slug": "linea-valencia/l-aldea-perello-del-ebre",
+    "title": "L'Aldea-Perelló del Ebre",
+    "summary": "Puntos singulares de la estación.",
+    "order": 1,
+    "tags": [
+      "Línea de Valencia",
+      "estacion"
+    ],
+    "meta": {
+      "tipo": "estacion"
+    },
+    "body": "- ![Anuncio de velocidad](infraestructura/senales/anuncio-velocidad-65.svg) Anuncio de velocidad máxima a **65** — antes de llegar al andén de viajeros."
+  },
+  {
+    "section": "infraestructura",
     "slug": "linea-tarragona",
     "title": "Línea de Tarragona",
     "summary": "Línea de media distancia de tu habilitación: estaciones, velocidades, puntos singulares, señalización y recursos.",
@@ -968,6 +983,22 @@
     ],
     "meta": {},
     "body": "## Puesta en marcha y batería\n\n- **UT 448**: para la puesta en marcha se acciona un **magnetotérmico en cada cabina**, que actúa directamente sobre el interruptor general de la batería (armario BT del RC). El control de baja tensión se centra sobre todo en el sistema de puertas.\n- **UT 470**: confirmado, **no tiene magnetotérmico en cabina** para la batería. El primer paso de la puesta en servicio es ir al armario BT del Rc a conectar el magnetotérmico de batería (**BatN**) directamente.\n\n## Generadores\n\n- La 470 conserva su **Grupo Motor Alternador (GMA)** original para los servicios auxiliares. Con la reforma de 1993 para incorporar aire acondicionado, se decidió mantener el GMA y añadir además un **convertidor estático** (en el Ri) dedicado a climatización, vacío del WC y autotransformador."
+  },
+  {
+    "section": "infraestructura",
+    "slug": "linea-valencia",
+    "title": "Línea de Valencia (nombre por confirmar)",
+    "summary": "Línea de infraestructura de alta velocidad. Servicio hacia Tortosa y Vinaròs (término). Nombre, extremos y paradas reales del servicio pendientes de confirmar.",
+    "order": 7,
+    "tags": [
+      "Línea de Valencia",
+      "infraestructura"
+    ],
+    "meta": {
+      "layout": "linea",
+      "tramo": "(pendiente de confirmar) – Vinaròs"
+    },
+    "body": "*(nombre oficial y extremos de esta línea de infraestructura pendientes de confirmar)*\n\nServicio hacia Tortosa y Vinaròs, estación término. En L'Aldea-Perelló del Ebre nos apartan hacia Tortosa (un BAU) desde esta línea de alta velocidad: nos meten por vía desviada de la línea de Valencia, que para nosotros hacia Tortosa es la vía directa de ese ramal.\n\n*Pendiente: paradas reales de este servicio y denominación oficial de la línea.*"
   },
   {
     "section": "infraestructura",

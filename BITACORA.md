@@ -12,6 +12,44 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-01 (1) — Arranca una tercera línea de infraestructura: "Línea de Valencia" (nombre pendiente)
+
+**Qué se hizo:** el usuario introdujo una tercera línea de
+infraestructura, distinta de la 200 y de la R16 (que es una línea de
+servicio, no de infraestructura): la línea de alta velocidad de
+Valencia, por la que circula el servicio hacia Tortosa y Vinaròs
+(término) — en un punto se apartan hacia Tortosa (un BAU) por la vía
+desviada de esa línea de alta velocidad, que para ellos es la vía
+directa del ramal hacia Tortosa. El usuario avisó explícitamente de
+que el nombre real de la línea y sus paradas se los daría más
+adelante, así que se creó `linea-valencia.md` con el título
+provisional **"Línea de Valencia (nombre por confirmar)"**, siguiendo
+el mismo patrón ya usado para nombres de señal pendientes
+(p. ej. "E-pendiente").
+
+Se preguntó primero a qué estación pertenecía el primer punto
+singular dictado (un anuncio de velocidad a 65 antes del andén), ya
+que el usuario había mencionado "L'Aldea y El Perelló" juntos al
+principio — la respuesta aclaró que es una única parada combinada,
+dictada como **"L'Aldea Perello del Ebro"**, que se formateó como
+**"L'Aldea-Perelló del Ebre"** siguiendo la convención de guion ya
+usada para otras estaciones con nombre compuesto (p. ej.
+Altafulla-Tamarit). Se creó el icono nuevo `anuncio-velocidad-65.svg`
+(mismo patrón blanco que `anuncio-velocidad-55.svg`).
+
+**Qué se decidió y por qué:** se preguntó dos veces antes de crear
+nada — una para confirmar que había que montar una estructura nueva en
+vez de encajarlo en la R16 ya existente, y otra para desambiguar a qué
+estación pertenecía el primer punto — siguiendo la disciplina ya
+establecida de no asumir la estructura de una línea nueva sin
+confirmar.
+
+**Pendiente:** nombre oficial de la línea de Valencia, sus extremos
+reales, y las paradas que hace este servicio (el usuario dijo que lo
+explicaría después).
+
+---
+
 ## 2026-11-30 (3) — Arranca Garraf (Línea 200): procedimiento completo de la señal S2/2
 
 **Qué se hizo:** nueva estación, Garraf, sin parada. Su único punto
