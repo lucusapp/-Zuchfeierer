@@ -12,6 +12,21 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-01 (2) — Salida de L'Aldea-Perelló: mono bajo, agujas a 50, 65 y aviso de paso a nivel con ASFA 4
+
+**Qué se hizo:** se añadió la secuencia de salida de la estación: la
+señal de salida es de tipo **mono bajo** (sin foto, se preguntó y el
+usuario confirmó usar el icono genérico de señal fija fundamental);
+tras las operaciones con viajeros, si permite el paso, circular en
+disposición de buscar el 65 al comienzo de la línea, porque primero
+hay una indicadora de agujas a 50 y después el 65 (mismo icono ya
+creado, reutilizado). Se añadió el aviso importante: acercarse a esa
+velocidad porque, después, en la señal con su baliza de paso a nivel,
+si se pasa a 40 km/h o menos con ASFA versión 4 dará paso a nivel
+desprotegido y habrá que aplicar el procedimiento de paso a nivel.
+
+---
+
 ## 2026-12-01 (1) — Arranca una tercera línea de infraestructura: "Línea de Valencia" (nombre pendiente)
 
 **Qué se hizo:** el usuario introdujo una tercera línea de
