@@ -534,50 +534,60 @@ export default function DocPage() {
         </div>
       )}
 
-      {doc.body.trim() && (
-        <div className="prose-content" ref={contentRef}>
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${currentSlug}`]]}
-            components={{ img: ContentImage, h2: CategoryHeading, blockquote: AlertBlockquote }}
-          >
-            {doc.body}
-          </ReactMarkdown>
-        </div>
-      )}
-
-      {children.length > 0 && doc.meta.layout === 'linea' && (
-        <div className="space-y-2 mt-2">
-          <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-1">
-            Estaciones
-          </h2>
-          {children.map((child) => (
-            <LineaNodo key={child.slug} section={currentSection} doc={child} />
-          ))}
-        </div>
-      )}
-
-      {children.length > 0 && doc.meta.layout !== 'linea' && (
-        <div className="mt-2">
-          <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-2">
-            Sistemas / temas
-          </h2>
-          <div className="grid grid-cols-2 gap-3">
-            {children.map((child) => (
-              <Link
-                key={child.slug}
-                to={`/${section}/${child.slug}`}
-                className="flex flex-col items-center text-center gap-1.5 rounded-lg bg-rail-800 border border-rail-700 px-3 py-4 hover:border-rail-accent transition-colors"
-              >
-                <span className="text-3xl leading-none">{childIcon(child.title)}</span>
-                <span className="font-medium text-sm">{child.title}</span>
-                {child.summary && (
-                  <span className="text-xs text-slate-400 line-clamp-2">{child.summary}</span>
-                )}
-              </Link>
-            ))}
+      {(() => {
+        const bodyBlock = doc.body.trim() && (
+          <div className="prose-content" ref={contentRef}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${currentSlug}`]]}
+              components={{ img: ContentImage, h2: CategoryHeading, blockquote: AlertBlockquote }}
+            >
+              {doc.body}
+            </ReactMarkdown>
           </div>
-        </div>
-      )}
+        )
+        const esLinea = doc.meta.layout === 'linea'
+        return (
+          <>
+            {esLinea && bodyBlock}
+
+            {children.length > 0 && esLinea && (
+              <div className="space-y-2 mt-2">
+                <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-1">
+                  Estaciones
+                </h2>
+                {children.map((child) => (
+                  <LineaNodo key={child.slug} section={currentSection} doc={child} />
+                ))}
+              </div>
+            )}
+
+            {children.length > 0 && !esLinea && (
+              <div className="mt-2">
+                <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-2">
+                  Sistemas / temas
+                </h2>
+                <div className="grid grid-cols-2 gap-3">
+                  {children.map((child) => (
+                    <Link
+                      key={child.slug}
+                      to={`/${section}/${child.slug}`}
+                      className="flex flex-col items-center text-center gap-1.5 rounded-lg bg-rail-800 border border-rail-700 px-3 py-4 hover:border-rail-accent transition-colors"
+                    >
+                      <span className="text-3xl leading-none">{childIcon(child.title)}</span>
+                      <span className="font-medium text-sm">{child.title}</span>
+                      {child.summary && (
+                        <span className="text-xs text-slate-400 line-clamp-2">{child.summary}</span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {!esLinea && bodyBlock}
+          </>
+        )
+      })()}
 
       {edited && (
         <div className="mt-6 flex flex-wrap gap-2 border-t border-rail-800 pt-4">

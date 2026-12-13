@@ -12,6 +12,23 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (3) — La rejilla de temas pasa a ir antes que el texto del cuerpo
+
+**Qué se hizo:** el usuario pidió que, en los documentos con hijos que
+no son una línea (vehículos sobre todo), la rejilla "Sistemas / temas"
+aparezca primero y el texto del cuerpo (notas, avisos como "No tiene
+valor reglamentario", explicaciones) vaya debajo, no al revés como
+estaba. Se reestructuró el bloque de render en `DocPage.tsx`
+extrayendo el cuerpo a una variable `bodyBlock` y colocándola antes o
+después según `doc.meta.layout === 'linea'`: en las líneas (R15, R16,
+R17, 200, Valencia, Tarragona) el texto introductorio sigue yendo
+antes del acordeón de estaciones (no se tocó, tiene sentido ahí
+explicar el sentido de la línea antes de listarlas); en el resto
+(vehículos y cualquier doc sin layout de línea) el cuerpo pasa a ir
+después de la rejilla.
+
+---
+
 ## 2026-12-13 (2) — Eliminada la Serie 463 Civia (plantilla sin usar)
 
 **Qué se hizo:** el usuario pidió quitar la Serie 463 Civia porque no
