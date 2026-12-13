@@ -12,6 +12,21 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (11) — Notas: permitir elegir foto de la galería, no solo hacerla
+
+**Qué se hizo:** el botón "Añadir foto" de `/notas` llevaba
+`capture="environment"`, que en muchos navegadores móviles (sobre todo
+iOS Safari) abre la cámara directamente y no deja elegir de la
+galería. Se quitó ese atributo en [Notes.tsx](src/pages/Notes.tsx) —
+con solo `accept="image/*"` el selector de archivos del sistema ofrece
+tanto hacer una foto como elegir una ya existente.
+
+**Qué se decidió y por qué:** quitar el atributo en vez de añadir un
+segundo botón para "galería" — es el comportamiento nativo por
+defecto del selector de archivos, no hace falta duplicar UI.
+
+---
+
 ## 2026-12-13 (10) — "Puesta a tierra" como epígrafe propio + enlace directo a Averías
 
 **Qué se hizo:** el usuario notó que ni "puesta a tierra" ni "averías"

@@ -141,7 +141,6 @@ export default function Notes() {
             <input
               type="file"
               accept="image/*"
-              capture="environment"
               onChange={handleImageChange}
               disabled={!session}
               className="hidden"
