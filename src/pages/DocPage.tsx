@@ -157,6 +157,7 @@ const CHILD_ICONS: { match: RegExp; icon: string }[] = [
   { match: /equipo.*el[ée]ctric|el[ée]ctric.*equipo/i, icon: '⚡' },
   { match: /equipo.*mec[áa]nic|mec[áa]nic.*equipo/i, icon: '⚙️' },
   { match: /neum[áa]tic/i, icon: '💨' },
+  { match: /\bfreno/i, icon: '🛑' },
   { match: /socorro/i, icon: '🚨' },
   { match: /puesta en marcha|encendido/i, icon: '🔑' },
   { match: /puerta|estribo/i, icon: '🚪' },
@@ -208,6 +209,144 @@ function AlertBlockquote(props: { children?: ReactNode }) {
     <blockquote className="border-l-4 border-rail-accent bg-rail-900 px-3 py-2 text-sm text-slate-300 mb-4 rounded-r">
       {props.children}
     </blockquote>
+  )
+}
+
+function slugify(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+type Averia = { title: string; body: string }
+type AveriaCategoria = { title: string; averias: Averia[] }
+
+// Las páginas de averías tienen una estructura fija: "## Categoría" y, dentro,
+// "### Nombre de la avería" con su explicación debajo. En vez de pintarlo todo
+// de corrido, se separa en categorías (rejilla de acceso rápido) y cada
+// avería se pliega en un <details>, para no tener que hacer scroll por un
+// texto larguísimo para llegar a la que te interesa.
+function parseAverias(markdown: string): { intro: string; categorias: AveriaCategoria[] } {
+  const lines = markdown.split('\n')
+  const introLines: string[] = []
+  const categorias: AveriaCategoria[] = []
+  let currentCategoria: AveriaCategoria | null = null
+  let currentAveria: Averia | null = null
+  let buffer: string[] = []
+
+  function flushAveria() {
+    if (currentAveria) currentAveria.body = buffer.join('\n').trim()
+    buffer = []
+  }
+
+  for (const line of lines) {
+    const h2 = /^##\s+(.*)/.exec(line)
+    const h3 = /^###\s+(.*)/.exec(line)
+    if (h2) {
+      flushAveria()
+      currentAveria = null
+      currentCategoria = { title: h2[1].trim(), averias: [] }
+      categorias.push(currentCategoria)
+      continue
+    }
+    if (h3) {
+      flushAveria()
+      currentAveria = { title: h3[1].trim(), body: '' }
+      if (currentCategoria) currentCategoria.averias.push(currentAveria)
+      continue
+    }
+    if (currentCategoria) buffer.push(line)
+    else introLines.push(line)
+  }
+  flushAveria()
+
+  return { intro: introLines.join('\n').trim(), categorias }
+}
+
+const AVERIA_CATEGORY_ICONS: { match: RegExp; icon: string }[] = [
+  { match: /el[ée]ctric/i, icon: '⚡' },
+  { match: /neum[áa]tic/i, icon: '💨' },
+  { match: /\bfreno/i, icon: '🛑' },
+  { match: /mec[áa]nic/i, icon: '⚙️' },
+]
+
+function averiaCategoriaIcon(title: string): string {
+  return AVERIA_CATEGORY_ICONS.find((c) => c.match.test(title))?.icon ?? '🛠️'
+}
+
+function AveriasView(props: { section: Section; slug: string; body: string }) {
+  const { section, slug, body } = props
+  const { intro, categorias } = parseAverias(body)
+  const markdownComponents = { img: ContentImage, blockquote: AlertBlockquote }
+
+  return (
+    <div>
+      {intro && (
+        <div className="prose-content mb-4">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${slug}`]]}
+            components={markdownComponents}
+          >
+            {intro}
+          </ReactMarkdown>
+        </div>
+      )}
+
+      {categorias.length > 1 && (
+        <div className="grid grid-cols-2 gap-3 mb-6">
+          {categorias.map((cat) => (
+            <button
+              key={cat.title}
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById(`cat-${slugify(cat.title)}`)
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+              className="flex flex-col items-center text-center gap-1.5 rounded-lg bg-rail-800 border border-rail-700 px-3 py-4 hover:border-rail-accent transition-colors"
+            >
+              <span className="text-3xl leading-none">{averiaCategoriaIcon(cat.title)}</span>
+              <span className="font-medium text-sm">{cat.title}</span>
+              <span className="text-xs text-slate-400">
+                {cat.averias.length} {cat.averias.length === 1 ? 'avería' : 'averías'}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {categorias.map((cat) => (
+        <div key={cat.title} id={`cat-${slugify(cat.title)}`} className="mb-6 scroll-mt-20">
+          <h2 className="text-lg font-semibold text-rail-accent mt-6 mb-2">{cat.title}</h2>
+          <div className="space-y-2">
+            {cat.averias.map((av) => (
+              <details
+                key={av.title}
+                className="group rounded-lg bg-rail-800 border border-rail-700 open:border-rail-accent"
+              >
+                <summary className="flex items-center justify-between gap-2 px-3 py-3 cursor-pointer select-none list-none font-medium">
+                  {av.title}
+                  <span className="shrink-0 text-slate-500 group-open:rotate-90 transition-transform">
+                    ›
+                  </span>
+                </summary>
+                <div className="prose-content px-3 pb-3">
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${slug}`]]}
+                    components={markdownComponents}
+                  >
+                    {av.body}
+                  </ReactMarkdown>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -535,14 +674,19 @@ export default function DocPage() {
       )}
 
       {(() => {
+        const esAverias = currentSlug === 'averias' || currentSlug.endsWith('/averias')
         const bodyBlock = doc.body.trim() && (
           <div className="prose-content" ref={contentRef}>
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${currentSlug}`]]}
-              components={{ img: ContentImage, h2: CategoryHeading, blockquote: AlertBlockquote }}
-            >
-              {doc.body}
-            </ReactMarkdown>
+            {esAverias ? (
+              <AveriasView section={currentSection} slug={currentSlug} body={doc.body} />
+            ) : (
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${currentSlug}`]]}
+                components={{ img: ContentImage, h2: CategoryHeading, blockquote: AlertBlockquote }}
+              >
+                {doc.body}
+              </ReactMarkdown>
+            )}
           </div>
         )
         const esLinea = doc.meta.layout === 'linea'

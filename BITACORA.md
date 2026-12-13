@@ -12,6 +12,40 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (4) — Rejilla de categorías + averías plegables en las páginas de averías
+
+**Qué se hizo:** el usuario pidió que la página de averías de cada
+vehículo también tuviera una rejilla con iconos para acceder más
+directo, y que cada avería se pliegue (acordeón) en vez de mostrar
+todo el texto seguido. Se creó un nuevo renderer dedicado en
+`DocPage.tsx`:
+- `parseAverias()` separa el cuerpo markdown de una página de averías
+  (detectada por slug terminado en `/averias`) en una introducción y
+  una lista de categorías (los `## Encabezado`), cada una con sus
+  averías (los `### Nombre`) y su propio cuerpo.
+- `AveriasView` pinta la introducción, una rejilla de categorías (2
+  columnas, icono según el nombre: ⚡ eléctrico, 💨 neumático, 🛑
+  freno, ⚙️ mecánico, 🛠️ genérico) y, debajo, cada categoría con sus
+  averías como `<details>/<summary>` plegadas por defecto.
+- Las categorías de la rejilla son botones que hacen scroll suave a
+  su sección (`scrollIntoView`), no enlaces con `href="#..."`.
+
+Se verificó en las tres páginas de averías ya existentes (448, 449,
+470), cada una con categorías y conteos distintos, sin errores de
+consola.
+
+**Problemas y cómo se resolvieron:** la primera versión de los
+botones de categoría eran enlaces `<a href="#cat-...">` — al probarlo
+con Playwright, el clic navegaba a la Home en vez de hacer scroll,
+porque la app usa `HashRouter` y el fragmento de la URL ya lo controla
+el router de React (cualquier cambio de `#...` se interpreta como una
+ruta nueva, no como un ancla de página). Se cambió a un `<button>`
+con `onClick` que llama a `document.getElementById(...).scrollIntoView()`
+directamente, sin tocar la URL — se volvió a probar y confirmó que la
+URL no cambia y el scroll funciona.
+
+---
+
 ## 2026-12-13 (3) — La rejilla de temas pasa a ir antes que el texto del cuerpo
 
 **Qué se hizo:** el usuario pidió que, en los documentos con hijos que
