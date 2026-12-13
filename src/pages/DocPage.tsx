@@ -148,6 +148,34 @@ const CATEGORY_STYLES: { match: RegExp; color: string; bg: string }[] = [
   { match: /mecánic/i, color: '#94a3b8', bg: 'rgba(148,163,184,0.12)' },
 ]
 
+// Icono por tema/elemento, para la rejilla de acceso a los "hijos" de un
+// vehículo o documento (averías, equipo eléctrico, puesta en marcha...). Se
+// busca por título, con un icono genérico de reserva si no coincide nada.
+const CHILD_ICONS: { match: RegExp; icon: string }[] = [
+  { match: /aver[ií]a/i, icon: '🛠️' },
+  { match: /caracter[ií]stica/i, icon: 'ℹ️' },
+  { match: /equipo.*el[ée]ctric|el[ée]ctric.*equipo/i, icon: '⚡' },
+  { match: /equipo.*mec[áa]nic|mec[áa]nic.*equipo/i, icon: '⚙️' },
+  { match: /neum[áa]tic/i, icon: '💨' },
+  { match: /socorro/i, icon: '🚨' },
+  { match: /puesta en marcha|encendido/i, icon: '🔑' },
+  { match: /puerta|estribo/i, icon: '🚪' },
+  { match: /contrastar/i, icon: '❓' },
+  { match: /cabina|armario/i, icon: '🎛️' },
+  { match: /tracci[óo]n/i, icon: '🚆' },
+  { match: /protecci[óo]n/i, icon: '🛡️' },
+  { match: /procedimiento/i, icon: '📜' },
+  { match: /se[ñn]aliza[cz]i[óo]n|se[ñn]ales|aspecto/i, icon: '🚦' },
+  { match: /velocidad/i, icon: '⏱️' },
+  { match: /recomendaci[óo]n/i, icon: '💡' },
+  { match: /recurso/i, icon: '📚' },
+  { match: /megafon[ií]a/i, icon: '📢' },
+]
+
+function childIcon(title: string): string {
+  return CHILD_ICONS.find((c) => c.match.test(title))?.icon ?? '📄'
+}
+
 function CategoryHeading(props: { children?: ReactNode }) {
   const text = getPlainText(props.children)
   const category = CATEGORY_STYLES.find((c) => c.match.test(text))
@@ -529,23 +557,25 @@ export default function DocPage() {
       )}
 
       {children.length > 0 && doc.meta.layout !== 'linea' && (
-        <div className="space-y-2 mt-2">
-          <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-1">
+        <div className="mt-2">
+          <h2 className="text-sm uppercase tracking-wide text-slate-400 mt-4 mb-2">
             Sistemas / temas
           </h2>
-          {children.map((child) => (
-            <Link
-              key={child.slug}
-              to={`/${section}/${child.slug}`}
-              className="flex items-center justify-between rounded-lg bg-rail-800 border border-rail-700 px-3 py-3 hover:border-rail-accent transition-colors"
-            >
-              <div>
-                <div className="font-medium">{child.title}</div>
-                {child.summary && <div className="text-sm text-slate-400">{child.summary}</div>}
-              </div>
-              <span className="text-slate-500">›</span>
-            </Link>
-          ))}
+          <div className="grid grid-cols-2 gap-3">
+            {children.map((child) => (
+              <Link
+                key={child.slug}
+                to={`/${section}/${child.slug}`}
+                className="flex flex-col items-center text-center gap-1.5 rounded-lg bg-rail-800 border border-rail-700 px-3 py-4 hover:border-rail-accent transition-colors"
+              >
+                <span className="text-3xl leading-none">{childIcon(child.title)}</span>
+                <span className="font-medium text-sm">{child.title}</span>
+                {child.summary && (
+                  <span className="text-xs text-slate-400 line-clamp-2">{child.summary}</span>
+                )}
+              </Link>
+            ))}
+          </div>
         </div>
       )}
 

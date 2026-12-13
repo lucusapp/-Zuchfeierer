@@ -12,6 +12,40 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (1) — Rejilla con iconos para acceder a los "temas" de un documento
+
+**Qué se hizo:** el usuario dijo que quería empezar la serie 447
+(tiene un PDF con sus características propias) pero no le convencían
+"los modos de acceso" actuales — propuso un formato de rejilla con
+iconos para acceder a los distintos elementos que componen un
+vehículo. Se cambió la lista vertical de enlaces "Sistemas / temas"
+(la que aparece en cualquier documento con hijos que no sea una
+línea) por una rejilla de 2 columnas, cada tarjeta con un icono según
+el tema (🛠️ averías, ⚡ eléctrico, ⚙️ mecánico, 💨 neumático, 🚨
+socorro, 🔑 puesta en marcha, 🚪 puertas, 🎛️ cabina/armarios, 🚦
+señales, ⏱️ velocidades, 💡 recomendaciones, etc., con 📄 genérico de
+reserva si no coincide ninguno) — función nueva `childIcon()` en
+`DocPage.tsx`, con el mismo patrón de coincidencia por regex que ya
+usa `CATEGORY_STYLES` para las averías. Se verificó tanto en una serie
+de vehículo (449) como en un documento de infraestructura sin layout
+"linea" (línea de Tarragona) para confirmar que el cambio es genérico
+y no rompe nada; las páginas con `layout: "linea"` (R15, R16, R17,
+200, Valencia) no se tocan, siguen con su acordeón de estaciones.
+
+**Problemas y cómo se resolvieron:** una primera captura a pantalla
+completa (`fullPage`) hacía parecer que dos iconos (💡 y el genérico
+📄) no se renderizaban — era solo la barra de navegación inferior fija
+superponiéndose en el punto de scroll donde caía esa fila, un
+artefacto conocido de las capturas `fullPage` con elementos `fixed`,
+no un bug real. Se confirmó haciendo scroll manual a esa fila antes de
+capturar.
+
+**Pendiente:** la serie 447 en sí sigue sin contenido — el usuario
+tiene un PDF con sus características propias listo para dictar en la
+próxima entrada.
+
+---
+
 ## 2026-12-01 (2) — Salida de L'Aldea-Perelló: mono bajo, agujas a 50, 65 y aviso de paso a nivel con ASFA 4
 
 **Qué se hizo:** se añadió la secuencia de salida de la estación: la
