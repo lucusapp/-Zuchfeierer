@@ -19,6 +19,8 @@ export default function Notes() {
   const [notes, setNotes] = useState<DictationNote[]>([])
   const [loading, setLoading] = useState(true)
   const [draft, setDraft] = useState('')
+  const [image, setImage] = useState<File | null>(null)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,6 +34,20 @@ export default function Notes() {
     reload()
   }, [])
 
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null
+    e.target.value = ''
+    if (imagePreview) URL.revokeObjectURL(imagePreview)
+    setImage(file)
+    setImagePreview(file ? URL.createObjectURL(file) : null)
+  }
+
+  function handleRemoveImage() {
+    if (imagePreview) URL.revokeObjectURL(imagePreview)
+    setImage(null)
+    setImagePreview(null)
+  }
+
   async function handleSave() {
     if (!session) {
       setLoginOpen(true)
@@ -41,13 +57,14 @@ export default function Notes() {
     if (!body) return
     setSaving(true)
     setError(null)
-    const { error } = await addNote(body)
+    const { error } = await addNote(body, image ?? undefined)
     setSaving(false)
     if (error) {
       setError(error)
       return
     }
     setDraft('')
+    handleRemoveImage()
     reload()
   }
 
@@ -77,7 +94,8 @@ export default function Notes() {
       <h1 className="text-xl font-bold mb-1">Bandeja de notas</h1>
       <p className="text-sm text-slate-400 mb-4">
         Apunta aquí lo que vayas viendo cuando no tengas una sesión de Claude Code abierta.
-        La próxima vez, dile que revise la bandeja y lo convierte en contenido real.
+        Puedes adjuntar una foto (se reduce a WebP automáticamente) — el texto de la nota
+        dice dónde colocarla. La próxima vez, dile a Claude que revise la bandeja.
       </p>
 
       {!isSupabaseConfigured && (
@@ -100,8 +118,35 @@ export default function Notes() {
           rows={4}
           className="w-full rounded-lg bg-rail-900 border border-rail-700 px-3 py-2 text-sm disabled:opacity-60"
         />
+        {imagePreview && (
+          <div className="relative mt-2 inline-block">
+            <img src={imagePreview} alt="Previsualización" className="max-h-40 rounded-lg" />
+            <button
+              onClick={handleRemoveImage}
+              className="absolute -top-2 -right-2 rounded-full bg-rail-950 border border-rail-700 w-6 h-6 text-xs text-slate-300"
+              aria-label="Quitar imagen"
+            >
+              ✕
+            </button>
+          </div>
+        )}
         {error && <p className="text-sm text-red-400 mt-2">{error}</p>}
-        <div className="flex justify-end mt-2">
+        <div className="flex justify-between items-center mt-2">
+          <label
+            className={`text-xs rounded-lg border border-rail-700 px-2 py-2 text-slate-300 ${
+              session ? 'cursor-pointer hover:text-rail-accent' : 'opacity-60'
+            }`}
+          >
+            📷 Añadir foto
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={handleImageChange}
+              disabled={!session}
+              className="hidden"
+            />
+          </label>
           <button
             onClick={handleSave}
             disabled={saving || (session ? !draft.trim() : false)}
@@ -129,6 +174,15 @@ export default function Notes() {
                   className="rounded-lg bg-rail-800 border border-rail-700 p-3"
                 >
                   <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
+                  {note.image_url && (
+                    <a href={note.image_url} target="_blank" rel="noreferrer">
+                      <img
+                        src={note.image_url}
+                        alt="Adjunto de la nota"
+                        className="max-h-48 rounded-lg mb-2"
+                      />
+                    </a>
+                  )}
                   <p className="text-sm whitespace-pre-wrap mb-2">{note.body}</p>
                   <div className="flex gap-2">
                     <button
@@ -161,6 +215,15 @@ export default function Notes() {
                     className="rounded-lg bg-rail-800/50 border border-rail-700 p-3 opacity-70"
                   >
                     <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
+                    {note.image_url && (
+                      <a href={note.image_url} target="_blank" rel="noreferrer">
+                        <img
+                          src={note.image_url}
+                          alt="Adjunto de la nota"
+                          className="max-h-48 rounded-lg mb-2 opacity-70"
+                        />
+                      </a>
+                    )}
                     <p className="text-sm whitespace-pre-wrap mb-2 line-through decoration-slate-600">
                       {note.body}
                     </p>

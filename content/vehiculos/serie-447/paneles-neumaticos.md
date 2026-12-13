@@ -3,6 +3,8 @@ title: "Paneles neumáticos"
 summary: "Coche motor y coche remolque, lado izquierdo y derecho, y procedimiento de puesta a tierra."
 order: 4
 tags: []
+meta:
+  layout: "secciones"
 ---
 
 ## Coche motor — interior cabina
@@ -37,12 +39,18 @@ Cinco paneles por lateral/coche, numerados:
 
 Las llaves de aislamiento del freno de servicio de cada bogie están en este panel (amarillo); para anular el freno de servicio de un bogie, cerrar la válvula de ese bogie.
 
+## Identificación del lado (coche remolque)
+
+![Identificación lado del coche remolque: según el coche motor impar quede a la izquierda o a la derecha del coche remolque, el lado izquierdo/derecho de toda la unidad se invierte](vehiculos/serie-447/identificacion-lado-coche-remolque.webp)
+
+El lado del coche remolque lo determina la posición del **coche motor impar**: si el coche motor impar queda al lado derecho del remolque, ese extremo de la unidad es el lado derecho (y el coche motor par queda a la izquierda); si el coche motor impar queda al lado izquierdo, es al revés.
+
 ## Coche remolque — lado izquierdo
 
 - Cofre de seccionadores de alta: **PANS1** (seccionador pantógrafo 1), **PANS2** (seccionador pantógrafo 2), seccionador de puesta a tierra, caja de llaves, válvula de tres vías.
 - Panel levantapantógrafos: llave de aislamiento pantógrafo I (**H-9**), llave de aislamiento pantógrafo II (**H-9**) — llaves de **condena neumática de los pantógrafos**.
 
-### Procedimiento de puesta a tierra
+## Puesta a tierra
 
 1. Apagar la unidad (procedimiento de parada).
 2. Sacar la maneta de conexión de batería y llevarla consigo (hace falta para desbloquear las llaves de puesta a tierra).
@@ -62,3 +70,7 @@ Las llaves de aislamiento del freno de servicio de cada bogie están en este pan
 - Panel de control de compresor y panel de auxiliares: llave aislamiento general de estribos (B9), llave aislamiento suspensión bogie I/II (F-6), **llave de anulación del presostato A-12** (necesaria para la regulación del compresor).
 
 Recordar que el **compresor principal** está bajo el bastidor del coche remolque.
+
+## Averías neumáticas
+
+Las averías del equipo neumático (descenso de presión en TDP, pérdida de aire en las torres de secado, freno de estacionamiento que no libera...) están en la página de [Averías](#/vehiculos/serie-447/averias).

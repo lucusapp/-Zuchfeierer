@@ -12,6 +12,137 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (10) — "Puesta a tierra" como epígrafe propio + enlace directo a Averías
+
+**Qué se hizo:** el usuario notó que ni "puesta a tierra" ni "averías"
+tenían un acceso directo en `paneles-neumaticos.md`. "Puesta a tierra"
+estaba como `###` anidado dentro de "Coche remolque — lado izquierdo"
+(había que abrir ese epígrafe y bajar para llegar) — se promovió a `##`
+propio, así aparece como fila independiente en el acordeón. Para
+"averías" (que ya es una página aparte, `averias.md`, con su propio
+icono en la rejilla de la 447) se añadió un epígrafe corto "Averías
+neumáticas" al final de la página, con un enlace directo
+`[Averías](#/vehiculos/serie-447/averias)` — mismo patrón de
+cross-link ya usado en `serie-448/equipo-electrico.md`.
+
+Verificado con Playwright: "Puesta a tierra" aparece ya como fila
+propia en la lista plegada, y el enlace de "Averías neumáticas" navega
+correctamente a la página de Averías (con HashRouter, un link a otra
+ruta sí funciona bien — el bug de antes era solo con anclas `#cat-x`
+dentro de la misma página).
+
+**Qué se decidió y por qué:** no duplicar el contenido de averías
+dentro de paneles neumáticos — ya existe una página única para eso;
+en su lugar, un enlace directo, igual que ya se hace en otras series.
+
+---
+
+## 2026-12-13 (9) — Acordeón genérico por epígrafes (`meta.layout: "secciones"`) + diagrama de lateralidad del CR
+
+**Qué se hizo:** el usuario pasó el diagrama oficial de "Identificación
+lado del coche remolque" (dos vistas de la UT según qué coche motor,
+par o impar, quede a cada extremo) y pidió añadirlo a
+`paneles-neumaticos.md` y convertir los epígrafes de esa página en un
+acordeón plegable.
+
+Se generalizó el patrón ya usado en `AveriasView`: nuevo
+`parseSecciones()` + `SeccionesView()` en [DocPage.tsx](src/pages/DocPage.tsx)
+que divide el cuerpo por `## epígrafe` (un solo nivel, sin categorías
+ni rejilla) y pliega cada uno en un `<details>`. Se activa con
+`meta.layout: "secciones"` en el frontmatter — opt-in por página, no
+afecta a ninguna otra página existente. Se añadió esa marca a
+`paneles-neumaticos.md` y una nueva sección "## Identificación del lado
+(coche remolque)" con el diagrama, justo antes de "Coche remolque —
+lado izquierdo" (la sección que ya mencionaba "el lado lo determina el
+coche motor impar" sin explicarlo visualmente).
+
+Imagen guardada en
+`public/content-images/vehiculos/serie-447/identificacion-lado-coche-remolque.webp`
+(178KB → 33KB). Verificado con Playwright: los 7 epígrafes de la página
+aparecen plegados por defecto, y al abrir "Identificación del lado" se
+ve el diagrama correctamente.
+
+**Qué se decidió y por qué:** acordeón de un solo nivel (sin rejilla de
+iconos, a diferencia de averías) porque aquí no hay categorías
+anidadas, solo una lista plana de epígrafes independientes — pedir una
+rejilla habría sido una capa de más sin necesidad real.
+
+---
+
+## 2026-12-13 (8) — Notas: fotos adjuntas + diagnóstico de la tabla que faltaba
+
+**Qué se hizo:** el usuario reportó el error "could not find table
+publicdictation_notes" en `/notas`. Comprobado por API REST con la anon
+key: la tabla `dictation_notes` realmente no existe en el proyecto de
+Supabase — está escrita en `supabase/schema.sql` desde la sesión en que
+se creó la bandeja de notas, pero nunca se ejecutó ese SQL en el SQL
+Editor del proyecto (solo se puede hacer desde ahí o con la service_role
+key, nunca con la anon key que usa Claude). No es un bug de código.
+
+Aprovechando el aviso, se añadió soporte de fotos a las notas: columna
+`image_url` en `dictation_notes`, y en `addNote()` ([notes.ts](src/lib/notes.ts))
+la foto se redimensiona a WebP en el propio navegador reutilizando
+`toWebp()` (el mismo conversor que ya usa "Añadir imagen" al editar una
+página) y se sube al bucket `content-images` ya existente, bajo el
+prefijo `notas/` — sin bucket ni políticas RLS nuevas. En
+[Notes.tsx](src/pages/Notes.tsx) se añadió un botón "📷 Añadir foto"
+(con `capture="environment"` para abrir la cámara trasera en móvil),
+previsualización antes de guardar, y miniatura clicable en las notas ya
+guardadas (pendientes y procesadas).
+
+**Qué se decidió y por qué:** una foto por nota (no varias), porque el
+texto de la nota hace de pie de foto / instrucción de dónde ubicarla —
+si se necesitan varias fotos para un mismo punto, se crean varias notas.
+Verificado con Playwright (sin sesión): la bandeja carga sin errores de
+la app (el único 404 en consola es la tabla que aún no existe), el
+input de foto aparece deshabilitado hasta iniciar sesión.
+
+**Pendiente (requiere acción del usuario, no se puede hacer con la
+anon key):** pegar el contenido de `supabase/schema.sql` (sección 3,
+la tabla `dictation_notes` con la columna `image_url` ya añadida) en el
+SQL Editor de Supabase y ejecutarlo una vez. Hasta entonces `/notas`
+seguirá dando el error de tabla no encontrada.
+
+---
+
+## 2026-12-13 (7) — Primera imagen real de la Serie 447: pupitre con caja de interruptores
+
+**Qué se hizo:** el usuario empezó a pasar capturas de la chuleta 447
+como archivos de imagen (no como parte del PDF). Primera imagen: el
+diagrama del pupitre con la caja de interruptores numerada 1–22 y la
+llave de caja de interruptores.
+
+Al comparar la imagen con el texto ya transcrito en `cabina-armarios.md`,
+los ítems 1–18 coincidieron exactamente, pero surgió una discrepancia en
+21–22: el dibujo muestra la "LLAVE DE CAJA INTERRUPTORES" como un mando
+aparte, sin número, separado del bloque de interruptores — no como el
+ítem 22 que yo tenía transcrito. Se preguntó al usuario, que confirmó
+la duda y añadió una pista nueva: cree que el 22 es la apertura de
+espejos (uno por cada lado), pero sin confirmar.
+
+Se corrigió el texto: el ítem 22 queda como "(a contrastar) posiblemente
+apertura de espejos", y se añadió una nota aparte explicando que la
+llave de caja de interruptores no es un número de la lista sino un mando
+independiente. Se guardó la imagen en
+`public/content-images/vehiculos/serie-447/pupitre-caja-interruptores.webp`
+(convertida automáticamente con `scripts/optimize-images.mjs`, 157KB →
+32KB) y se referenció justo antes de la lista numerada en
+`cabina-armarios.md`. Verificado en vivo con Playwright: la imagen
+carga sin errores de consola, justo encima del punto 1.
+
+**Qué se decidió y por qué:** ante una imagen que contradice el texto
+transcrito del PDF, se prioriza la imagen (más fiable que una
+transcripción propia) pero sin inventar el texto que falta — se marca
+como pendiente de confirmar en vez de adivinar "apertura de espejos"
+como un hecho.
+
+**Pendiente:** confirmar qué hace exactamente el ítem 22 (posible
+apertura de espejos). El usuario va a seguir enviando capturas para el
+resto de la Serie 447 — recomendadas: bogie, velocímetro/CESIS,
+señalinos de freno, puesta a tierra, paneles exteriores, panel IPU.
+
+---
+
 ## 2026-12-13 (6) — Corregido error de transcripción: "RC" no existe, es "CR" (Coche Remolque)
 
 **Qué se hizo:** el usuario avisó de que la 447 no tiene ningún

@@ -350,6 +350,84 @@ function AveriasView(props: { section: Section; slug: string; body: string }) {
   )
 }
 
+type Seccion = { title: string; body: string }
+
+// Páginas con `meta.layout: "secciones"`: cada "## Epígrafe" se pliega en un
+// <details>, para no tener que hacer scroll por un texto largo con muchos
+// apartados independientes entre sí.
+function parseSecciones(markdown: string): { intro: string; secciones: Seccion[] } {
+  const lines = markdown.split('\n')
+  const introLines: string[] = []
+  const secciones: Seccion[] = []
+  let current: Seccion | null = null
+  let buffer: string[] = []
+
+  function flush() {
+    if (current) current.body = buffer.join('\n').trim()
+    buffer = []
+  }
+
+  for (const line of lines) {
+    const h2 = /^##\s+(.*)/.exec(line)
+    if (h2) {
+      flush()
+      current = { title: h2[1].trim(), body: '' }
+      secciones.push(current)
+      continue
+    }
+    if (current) buffer.push(line)
+    else introLines.push(line)
+  }
+  flush()
+
+  return { intro: introLines.join('\n').trim(), secciones }
+}
+
+function SeccionesView(props: { section: Section; slug: string; body: string }) {
+  const { section, slug, body } = props
+  const { intro, secciones } = parseSecciones(body)
+  const markdownComponents = { img: ContentImage, blockquote: AlertBlockquote }
+
+  return (
+    <div>
+      {intro && (
+        <div className="prose-content mb-4">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${slug}`]]}
+            components={markdownComponents}
+          >
+            {intro}
+          </ReactMarkdown>
+        </div>
+      )}
+
+      <div className="space-y-2">
+        {secciones.map((sec) => (
+          <details
+            key={sec.title}
+            className="group rounded-lg bg-rail-800 border border-rail-700 open:border-rail-accent"
+          >
+            <summary className="flex items-center justify-between gap-2 px-3 py-3 cursor-pointer select-none list-none font-medium text-rail-accent">
+              {sec.title}
+              <span className="shrink-0 text-slate-500 group-open:rotate-90 transition-transform">
+                ›
+              </span>
+            </summary>
+            <div className="prose-content px-3 pb-3">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${slug}`]]}
+                components={markdownComponents}
+              >
+                {sec.body}
+              </ReactMarkdown>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function DocPage() {
   const params = useParams<{ section: string; slug: string; '*': string }>()
   const { section, slug } = params
@@ -675,10 +753,13 @@ export default function DocPage() {
 
       {(() => {
         const esAverias = currentSlug === 'averias' || currentSlug.endsWith('/averias')
+        const esSecciones = doc.meta.layout === 'secciones'
         const bodyBlock = doc.body.trim() && (
           <div className="prose-content" ref={contentRef}>
             {esAverias ? (
               <AveriasView section={currentSection} slug={currentSlug} body={doc.body} />
+            ) : esSecciones ? (
+              <SeccionesView section={currentSection} slug={currentSlug} body={doc.body} />
             ) : (
               <ReactMarkdown
                 remarkPlugins={[remarkGfm, [remarkGlossaryLinks, `#/${section}/${currentSlug}`]]}

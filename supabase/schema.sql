@@ -69,9 +69,12 @@ create table if not exists public.dictation_notes (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   body text not null,
+  image_url text,
   processed boolean not null default false,
   processed_at timestamptz
 );
+
+alter table public.dictation_notes add column if not exists image_url text;
 
 alter table public.dictation_notes enable row level security;
 

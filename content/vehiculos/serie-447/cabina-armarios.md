@@ -48,6 +48,8 @@ tags: []
 
 ### Llave de caja de interruptores (numerada 1–22)
 
+![Pupitre con la caja de interruptores numerada del 1 al 22 y la llave de caja de interruptores a la derecha](vehiculos/serie-447/pupitre-caja-interruptores.webp)
+
 1. **Control auxiliar**: actúa sobre todos los circuitos auxiliares y de tracción de la UT.
 2. **Convertidor estático**: pone en marcha los convertidores de toda la composición (comprobar lámpara de estado).
 3. **Compresor manual**: en *Automático* el compresor se regula por presostato; en *Manual* funciona sin regulación (el maquinista debe vigilar la presión).
@@ -71,7 +73,9 @@ tags: []
 19. **Micrófono megafonía**: orientado para hablar a ~40 cm. En la práctica muchos están en mal estado y se acaba usando el tren tierra.
 20. **Potenciómetro**: regula la intensidad de luz de los aparatos de medida del pupitre.
 21. **Interruptor limpiacristales**: tres posiciones 1-0-2 (lenta/parado/rápida).
-22. Llave de caja de interruptores.
+22. *(a contrastar)* Posiblemente **apertura de espejos** (uno por cada lado) — pendiente de confirmar.
+
+La **llave de caja de interruptores** no es un número de esta lista: es un mando aparte, a la derecha del bloque de interruptores, que activa o desactiva toda la caja (sin ella puesta, el SCI muestra "TERMINAL INACTIVO").
 
 ### Lámparas (panel de lámparas)
 
