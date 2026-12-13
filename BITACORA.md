@@ -12,6 +12,29 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (6) — Corregido error de transcripción: "RC" no existe, es "CR" (Coche Remolque)
+
+**Qué se hizo:** el usuario avisó de que la 447 no tiene ningún
+compartimento "Remolque Cabina" (RC) — solo Coche Motor (CM) y Coche
+Remolque (CR). Revisando `averias.md`, había dos sitios donde escribí
+"RC" en vez de "CR" al transcribir la chuleta (error de transcripción
+propio, no del documento original). Se corrigieron ambos a **CR**.
+
+Quedaba además una duda genuina sobre el magnetotérmico **2Q24**: en
+"pérdida de aire en torres de secado" está en el armario BT del CR, y
+en "no libera el freno de estacionamiento" el mismo código aparece en
+el armario BT **CM**. Se preguntó al usuario si esa segunda mención
+también debería ser CR (dado que el contexto habla de señalización
+del coche remolque) — el usuario no lo sabe con certeza, así que se
+dejó el texto tal cual la chuleta (armario BT CM) marcado como *a
+contrastar en campo*, sin decidirlo por cuenta propia.
+
+**Qué se decidió y por qué:** ante la duda explícita del usuario, se
+optó por no resolver la ambigüedad y dejarla anotada, siguiendo la
+regla de no dar información por buena cuando no está confirmada.
+
+---
+
 ## 2026-12-13 (5) — Arranca la Serie 447 a partir de la "Chuleta 447 fase 55"
 
 **Qué se hizo:** el usuario pegó un PDF completo (46 páginas, Ramón

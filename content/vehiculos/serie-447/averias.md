@@ -54,7 +54,7 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 
 - Pérdida de presión de aire que no cesa cuando para el compresor.
 - Posible avería en las torres de secado.
-- Desconectar el magnetotérmico de auxiliares de freno **2Q24** (armario BT del RC).
+- Desconectar el magnetotérmico de auxiliares de freno **2Q24** (armario BT del CR).
 
 ⚠️ Al desconectar el magnetotérmico de auxiliares de freno **2Q24** se pierde también la señalización del freno de estacionamiento.
 
@@ -63,5 +63,5 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 - Avería eléctrica en la electroválvula **27L**.
 - Disparo de algún magnetotérmico.
 - Verificar el magnetotérmico **1Q21** (armario BT CR).
-- Si no hay señalización de coche remolque, verificar el magnetotérmico **2Q24** *(a contrastar: el manual lo sitúa aquí en el "armario BT CM", pero en "pérdida de aire en torres de secado" el mismo código 2Q24 aparece en el "armario BT del RC" — puede ser un código repetido en dos armarios distintos o un error del documento; confirmar en campo)*.
+- Si no hay señalización de coche remolque, verificar el magnetotérmico **2Q24** (armario BT CM) *(a contrastar: aquí el manual lo sitúa en el armario BT del coche motor, pero el mismo código 2Q24 aparece como "auxiliares de freno" en el armario BT del coche remolque en "pérdida de aire en torres de secado" — pendiente de confirmar en campo si es un error del documento o dos elementos distintos con el mismo código)*.
 - Verificar en el panel de freno de bogie (panel 27) que la llave **27-I** está abierta y que la EV **27-L** está excitada. Si no lo está, excitarla manualmente.
