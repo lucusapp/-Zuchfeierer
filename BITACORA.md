@@ -12,6 +12,16 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (2) — Eliminada la Serie 463 Civia (plantilla sin usar)
+
+**Qué se hizo:** el usuario pidió quitar la Serie 463 Civia porque no
+trabaja con ese material. Era una plantilla de ejemplo sin datos
+reales (`serie-463-civia.md`, creada hace tiempo como "sustituye este
+contenido por tus apuntes reales"), sin overrides activos ni
+subcarpeta de temas — se borró directamente con `git rm`.
+
+---
+
 ## 2026-12-13 (1) — Rejilla con iconos para acceder a los "temas" de un documento
 
 **Qué se hizo:** el usuario dijo que quería empezar la serie 447

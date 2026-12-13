@@ -356,25 +356,6 @@
   },
   {
     "section": "vehiculos",
-    "slug": "serie-463-civia",
-    "title": "Serie 463 (Civia)",
-    "summary": "Automotor eléctrico de cercanías/media distancia. EJEMPLO — sustituye por tus datos reales.",
-    "order": 1,
-    "tags": [
-      "eléctrico",
-      "cercanías",
-      "media distancia"
-    ],
-    "meta": {
-      "fabricante": "CAF/Alstom",
-      "composicion": "3 ó 4 coches",
-      "tension": "3000V CC / 25kV CA (según variante)",
-      "velocidad_max": "160 km/h"
-    },
-    "body": "> **Esto es un ejemplo de plantilla.** Sustituye este contenido por tus apuntes reales\n> sobre el material que tengas habilitado. Puedes duplicar este archivo para cada serie\n> (por ejemplo `serie-449.md`, `serie-470.md`...).\n\n## Descripción general\n\nEscribe aquí un resumen del vehículo: uso habitual, líneas donde circula, particularidades.\n\n## Características técnicas\n\n| Parámetro | Valor |\n|---|---|\n| Fabricante | CAF/Alstom |\n| Composición | 3-4 coches |\n| Tensión | 3000V CC / 25kV CA |\n| Velocidad máxima | 160 km/h |\n| Capacidad | — |\n\n## Cabina y mandos\n\nNotas sobre disposición de cabina, mandos principales, pantallas, particularidades de conducción.\n\n## Averías frecuentes / procedimientos\n\nNotas sobre incidencias típicas y cómo actuar."
-  },
-  {
-    "section": "vehiculos",
     "slug": "serie-448/tuberias-presion",
     "title": "Tuberías y presión de aire",
     "summary": "TDP, TFA y cómo se genera el aire del tren.",
