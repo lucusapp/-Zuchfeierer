@@ -12,6 +12,62 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (5) — Arranca la Serie 447 a partir de la "Chuleta 447 fase 55"
+
+**Qué se hizo:** el usuario pegó un PDF completo (46 páginas, Ramón
+Ripoll, Dpto. de formación de Tarragona) con la chuleta de la serie
+447 y pidió montarla. Se creó `serie-447.md` y 9 páginas hijas, con el
+mismo patrón de frontmatter/orden ya usado en 448/449/470:
+
+- `caracteristicas-generales.md` (-1): composición M+R+M, numeración
+  (NCR/NCMP/NCMI), lados, equipos por coche, convertidores y EMERCON,
+  tensiones, CESIS/velocímetro, señalinos, lazo de tracción.
+- `averias.md` (0): eléctricas (batería, disyuntor, pantógrafo) y
+  neumáticas (TDP, torres de secado, freno de estacionamiento) — usa
+  ya la rejilla de categorías + averías plegables añadida en la
+  entrada anterior.
+- `freno.md` (1): servicio (3 canales), auxilio, urgencia,
+  estacionamiento, hilo de lazo + by-pass, indicadores.
+- `equipo-electrico.md` (2): servicios auxiliares, convertidores
+  estáticos, EMERCON, batería/relé de mínima.
+- `cabina-armarios.md` (3): situación de aparatos, cabina de
+  conducción completa (climatización, lámparas, llave de caja de
+  interruptores numerada 1–22, SCI), armarios eléctricos CM y CR.
+- `paneles-neumaticos.md` (4): paneles CM/CR izquierda-derecha y
+  procedimiento completo de puesta a tierra.
+- `puertas.md` (5): condena de puerta normal y PMR, by-pass, WC.
+- `acople-desacople.md` (6): Scharfenberg, desacople, acople.
+- `remolques.md` (7): los 6 escenarios de remolque (empujada,
+  remolcado con/sin derivación, con/sin batería, Scharfenberg
+  compatible) + tablas de restricciones.
+- `ica.md` (8): dispositivo ICA, rampas PMR, intercomunicadores IPU,
+  modos SIV.
+
+Se verificaron las 11 páginas en el navegador (incluida la nueva vista
+de averías con rejilla y acordeón) sin errores de consola.
+
+**Qué se decidió y por qué:** se repartió el contenido en 9 páginas
+en vez de seguir literalmente el índice de 18 apartados del PDF,
+agrupando temas afines (p. ej. cabina + armarios + situación de
+aparatos en una sola página) para que coincida con el patrón ya usado
+en las otras series, en vez de crear una página por cada epígrafe del
+índice original.
+
+**Problemas y cómo se resolvieron:** el documento tiene una
+contradicción real en el código **2Q24**: en "pérdida de aire en
+torres de secado" lo sitúa en el "armario BT del RC", y en "no libera
+el freno de estacionamiento" lo sitúa en el "armario BT CM" para el
+mismo código. Siguiendo la regla de no decidir por mi cuenta qué es
+correcto, se transcribió tal cual y se marcó explícitamente como *"a
+contrastar"* en `averias.md`, en vez de elegir una de las dos
+ubicaciones.
+
+**Pendiente:** confirmar en campo la ubicación real del
+magnetotérmico 2Q24; seguir completando o corrigiendo la 447 según
+vaya dictando más material el usuario.
+
+---
+
 ## 2026-12-13 (4) — Rejilla de categorías + averías plegables en las páginas de averías
 
 **Qué se hizo:** el usuario pidió que la página de averías de cada
