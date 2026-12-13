@@ -38,3 +38,22 @@ y usa ese contenido (no el `.md` desactualizado) como base de la edición, en
 vez de pisarlo a ciegas. Al terminar, recuérdale pulsar "Restablecer
 original" en la app para quitar el override ya redundante — borrarlo
 requiere su sesión, no se puede hacer con la clave pública.
+
+## Bandeja de notas al empezar sesión
+
+Al principio de cada sesión nueva (antes de que el usuario pida nada en
+concreto), comprueba si hay notas pendientes en la bandeja (`/notas` en la
+app, tabla `dictation_notes` en Supabase):
+
+```bash
+source <(grep -v '^#' .env.local | sed 's/^/export /')
+curl -s "$VITE_SUPABASE_URL/rest/v1/dictation_notes?processed=eq.false&select=id,created_at,body,image_url" \
+  -H "apikey: $VITE_SUPABASE_ANON_KEY" -H "Authorization: Bearer $VITE_SUPABASE_ANON_KEY"
+```
+
+Si hay alguna, avisa al usuario de lo que contiene (texto e imagen si la
+tiene) antes de seguir con lo que haya pedido, y ofrécete a incorporarla al
+contenido real. El texto de la nota es la pista de dónde colocar la imagen
+adjunta, si la hay. Nunca escribas en esta tabla (ni para marcarla como
+procesada ni para borrarla) — al terminar de incorporarla, pide al usuario
+que la marque o la borre él mismo desde la app.

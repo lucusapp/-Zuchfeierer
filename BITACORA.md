@@ -12,6 +12,63 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-13 (13) — Primera nota real procesada: Panel 27 con una carcasa "24L" sospechosa
+
+**Qué se hizo:** siguiendo la nueva regla de CLAUDE.md, se revisó la
+bandeja de notas al empezar la sesión y había una pendiente: una foto
+del Panel 27 (freno de bogie) con 5 componentes marcados con recuadros
+de colores, y el texto "Sabrías identificar cada recuadro. En uno
+aparece en la carcasa 24L que está mal, pon una aclaración de a cuál
+corresponde."
+
+Comparando la foto con los códigos ya transcritos del Panel 27 (27-A,
+27-I, 27-L, 27-G) y del Panel 24 (24-D, 24-K, 24-L), se le propuso al
+usuario una primera hipótesis (que la carcasa "24L" fuera en realidad
+un componente del Panel 24 físicamente pegado al 27) — el usuario la
+descartó: cree que es un error de fábrica, una carcasa del Panel 24
+puesta por error en un hueco del Panel 27, y pidió que dedujera cuál
+de los códigos del 27 es el real.
+
+Por tipo y posición (electroválvula gemela idéntica a la ya etiquetada
+correctamente 27-L, freno de estacionamiento), la hipótesis más
+razonable es que sea la **electroválvula de freno de urgencia (27-G)**.
+Se añadió la foto y esta aclaración a
+[paneles-neumaticos.md](content/vehiculos/serie-447/paneles-neumaticos.md),
+marcada explícitamente *(a contrastar)* — el usuario va a verificarlo
+él mismo en el tren. Imagen guardada en
+`public/content-images/vehiculos/serie-447/panel-27-freno-bogie.webp`
+(ya venía en WebP desde el navegador, 37KB, no hizo falta
+`optimize-images.mjs`). Verificado con Playwright: se ve bien dentro
+del acordeón de la página.
+
+**Qué se decidió y por qué:** igual que con el 2Q24 de averías, se
+escribe la hipótesis razonada pero marcada como pendiente de confirmar
+en vez de darla por buena — aquí sí hay un razonamiento fuerte (mismo
+tipo de componente, mismo hueco de códigos sin cubrir), pero sigue
+siendo una deducción, no un hecho confirmado en campo.
+
+**Pendiente:** el usuario tiene que confirmar en el tren si el
+componente es realmente 27-G, y luego marcar la nota como procesada
+(o borrarla) desde `/notas` — Claude no escribe en esa tabla.
+
+---
+
+## 2026-12-13 (12) — Bandeja de notas: revisión automática al empezar sesión
+
+**Qué se hizo:** para que el usuario no tenga que acordarse de pedirlo
+cada vez, se añadió una sección a CLAUDE.md: al empezar cualquier
+sesión nueva, antes de atender lo que pida el usuario, comprobar si
+hay notas pendientes en `dictation_notes` (consulta con la anon key,
+filtrando `processed=eq.false`) y avisar de su contenido.
+
+**Qué se decidió y por qué:** instrucción permanente en CLAUDE.md (no
+solo esta sesión) porque el problema de fondo — Claude Code no corre
+en segundo plano, solo existe mientras hay sesión abierta — no cambia
+de una sesión a otra; conviene que la comprobación sea automática y no
+dependa de que el usuario se acuerde.
+
+---
+
 ## 2026-12-13 (11) — Notas: permitir elegir foto de la galería, no solo hacerla
 
 **Qué se hizo:** el botón "Añadir foto" de `/notas` llevaba
