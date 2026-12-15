@@ -44,7 +44,7 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 
 **Qué hacer:**
 - Ir al armario BT del coche motor afectado y comprobar/rearmar los integrales de los ventiladores **1Q93** y **1Q94**, el del ventilador del cofre principal **1Q95**, y el de control **1Q10**.
-- Si no rearma, o vuelve a saltar: seccionar el convertidor auxiliar averiado para evitar los rearmes automáticos continuos. El convertidor del otro coche motor asume la carga de toda la unidad — aire acondicionado y alumbrado quedan reducidos al 50%.
+- Si no rearma, o vuelve a saltar: seccionar el convertidor auxiliar averiado para evitar los rearmes automáticos continuos. Se hace con el **conmutador CCOS** del armario BT de ese coche motor — hay que **apagar la unidad** primero para poder accionarlo. El convertidor del otro coche motor asume la carga de toda la unidad — aire acondicionado y alumbrado quedan reducidos al 50%.
 
 ### No sube el pantógrafo
 

@@ -12,6 +12,23 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (20) — Precisar cómo se secciona el convertidor en "Falta convertidor"
+
+**Qué se hizo:** el usuario notó que la avería "Falta convertidor"
+decía "seccionar el convertidor auxiliar averiado" sin explicar cómo.
+Ya estaba documentado en otro sitio (`cabina-armarios.md`: el
+**conmutador CCOS** del armario BT de ese coche motor, que solo se
+puede accionar con la unidad apagada) — se añadió esa referencia
+directamente en el paso de
+[averias.md](content/vehiculos/serie-447/averias.md), para no obligar
+a saltar a otra página en plena avería.
+
+**Qué se decidió y por qué:** completar el dato en vez de solo
+enlazar a cabina-armarios.md — en una avería interesa tener el paso
+completo sin tener que navegar a otra página mientras se actúa.
+
+---
+
 ## 2026-12-15 (19) — Nueva avería: "Falta convertidor" (ventilador averiado)
 
 **Qué se hizo:** nota nueva con la descripción detallada (síntomas +
