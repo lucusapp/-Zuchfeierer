@@ -46,6 +46,15 @@ Todo el sector advierte de que es la señal que más se rebasa.
 - **Entrada por vía 4 (desviada):** señal monobajo de poca visibilidad.
 - **Señal de salida S1/2:** sin baliza previa; requiere especial cuidado.
 - **SOT:** las cajas de aviso no siempre dan la indicación SOT de forma automática. Si hay parada y la señal está en rojo, verifica visualmente el verde antes de fiarte del SOT.
+- **OT (Operaciones Terminadas):** especial atención a no partir sin que nos las hayan dado.
+
+## Cunit
+
+No hacemos parada, pero hay que pasar con atención: **ninguna salida de Cunit tiene baliza previa.**
+
+- **Primera señal de salida (antes del andén):** si la encontramos en anuncio de parada, reducir la velocidad de inmediato para superar el andén a una velocidad anormalmente reducida, en disposición de parar al final del andén como marca la norma — pero conviene mentalizarse de que hay que detenerse ahí como si de verdad tuviéramos parada, no solo "ir dispuesto a parar".
+- **Segunda señal de salida (al final del andén):** tampoco tiene baliza previa.
+- **Desviada de lado izquierdo:** señal tipo monobajo, difícil de ver, sin baliza previa.
 
 ## Sant Vicenç de Calders
 

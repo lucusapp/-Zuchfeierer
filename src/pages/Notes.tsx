@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../components/AuthContext'
 import LoginModal from '../components/LoginModal'
-import { addNote, deleteNote, listNotes, setNoteProcessed, type DictationNote } from '../lib/notes'
+import { addNote, deleteNote, editNote, listNotes, setNoteProcessed, type DictationNote } from '../lib/notes'
 import { isSupabaseConfigured } from '../lib/supabaseClient'
 
 function formatDate(iso: string) {
@@ -11,6 +11,106 @@ function formatDate(iso: string) {
     hour: '2-digit',
     minute: '2-digit',
   })
+}
+
+type NoteItemProps = {
+  note: DictationNote
+  struck?: boolean
+  editing: boolean
+  editDraft: string
+  editImagePreview: string | null
+  editSaving: boolean
+  editError: string | null
+  onStartEdit: () => void
+  onEditDraftChange: (value: string) => void
+  onEditImageChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onEditSave: () => void
+  onEditCancel: () => void
+  onToggleProcessed: () => void
+  onDelete: () => void
+}
+
+function NoteItem(props: NoteItemProps) {
+  const { note, struck } = props
+
+  if (props.editing) {
+    return (
+      <li className="rounded-lg bg-rail-800 border border-rail-accent p-3">
+        <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
+        <textarea
+          value={props.editDraft}
+          onChange={(e) => props.onEditDraftChange(e.target.value)}
+          rows={4}
+          className="w-full rounded-lg bg-rail-900 border border-rail-700 px-3 py-2 text-sm mb-2"
+        />
+        <img
+          src={props.editImagePreview ?? note.image_url ?? undefined}
+          alt="Adjunto de la nota"
+          className={props.editImagePreview || note.image_url ? 'max-h-40 rounded-lg mb-2' : 'hidden'}
+        />
+        {props.editError && <p className="text-sm text-red-400 mb-2">{props.editError}</p>}
+        <div className="flex justify-between items-center gap-2">
+          <label className="text-xs rounded-lg border border-rail-700 px-2 py-2 text-slate-300 cursor-pointer hover:text-rail-accent">
+            📷 {note.image_url ? 'Cambiar foto' : 'Añadir foto'}
+            <input type="file" accept="image/*" onChange={props.onEditImageChange} className="hidden" />
+          </label>
+          <div className="flex gap-2">
+            <button
+              onClick={props.onEditCancel}
+              className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300"
+            >
+              Cancelar
+            </button>
+            <button
+              onClick={props.onEditSave}
+              disabled={props.editSaving || !props.editDraft.trim()}
+              className="text-xs rounded-lg bg-rail-accent text-rail-950 font-semibold px-3 py-1 disabled:opacity-60"
+            >
+              {props.editSaving ? 'Guardando…' : 'Guardar cambios'}
+            </button>
+          </div>
+        </div>
+      </li>
+    )
+  }
+
+  return (
+    <li className={`rounded-lg bg-rail-800 border border-rail-700 p-3 ${struck ? 'bg-rail-800/50 opacity-70' : ''}`}>
+      <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
+      {note.image_url && (
+        <a href={note.image_url} target="_blank" rel="noreferrer">
+          <img
+            src={note.image_url}
+            alt="Adjunto de la nota"
+            className={`max-h-48 rounded-lg mb-2 ${struck ? 'opacity-70' : ''}`}
+          />
+        </a>
+      )}
+      <p className={`text-sm whitespace-pre-wrap mb-2 ${struck ? 'line-through decoration-slate-600' : ''}`}>
+        {note.body}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={props.onStartEdit}
+          className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-rail-accent"
+        >
+          Editar
+        </button>
+        <button
+          onClick={props.onToggleProcessed}
+          className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-rail-accent"
+        >
+          {struck ? 'Marcar como pendiente' : 'Marcar como procesada'}
+        </button>
+        <button
+          onClick={props.onDelete}
+          className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-red-400"
+        >
+          Borrar
+        </button>
+      </div>
+    </li>
+  )
 }
 
 export default function Notes() {
@@ -23,6 +123,13 @@ export default function Notes() {
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editDraft, setEditDraft] = useState('')
+  const [editImage, setEditImage] = useState<File | null>(null)
+  const [editImagePreview, setEditImagePreview] = useState<string | null>(null)
+  const [editSaving, setEditSaving] = useState(false)
+  const [editError, setEditError] = useState<string | null>(null)
 
   async function reload() {
     setLoading(true)
@@ -86,8 +193,68 @@ export default function Notes() {
     reload()
   }
 
+  function startEdit(note: DictationNote) {
+    if (!session) {
+      setLoginOpen(true)
+      return
+    }
+    setEditingId(note.id)
+    setEditDraft(note.body)
+    setEditImage(null)
+    setEditImagePreview(null)
+    setEditError(null)
+  }
+
+  function cancelEdit() {
+    if (editImagePreview) URL.revokeObjectURL(editImagePreview)
+    setEditingId(null)
+    setEditImage(null)
+    setEditImagePreview(null)
+  }
+
+  function handleEditImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null
+    e.target.value = ''
+    if (editImagePreview) URL.revokeObjectURL(editImagePreview)
+    setEditImage(file)
+    setEditImagePreview(file ? URL.createObjectURL(file) : null)
+  }
+
+  async function handleEditSave() {
+    if (!editingId) return
+    const body = editDraft.trim()
+    if (!body) return
+    setEditSaving(true)
+    setEditError(null)
+    const { error } = await editNote(editingId, body, editImage ?? undefined)
+    setEditSaving(false)
+    if (error) {
+      setEditError(error)
+      return
+    }
+    cancelEdit()
+    reload()
+  }
+
   const pending = notes.filter((n) => !n.processed)
   const processed = notes.filter((n) => n.processed)
+
+  function itemProps(note: DictationNote) {
+    return {
+      editing: editingId === note.id,
+      editDraft,
+      editImagePreview,
+      editSaving,
+      editError,
+      onStartEdit: () => startEdit(note),
+      onEditDraftChange: setEditDraft,
+      onEditImageChange: handleEditImageChange,
+      onEditSave: handleEditSave,
+      onEditCancel: cancelEdit,
+      onToggleProcessed: () => handleToggleProcessed(note),
+      onDelete: () => handleDelete(note),
+    }
+  }
 
   return (
     <div>
@@ -95,7 +262,8 @@ export default function Notes() {
       <p className="text-sm text-slate-400 mb-4">
         Apunta aquí lo que vayas viendo cuando no tengas una sesión de Claude Code abierta.
         Puedes adjuntar una foto (se reduce a WebP automáticamente) — el texto de la nota
-        dice dónde colocarla. La próxima vez, dile a Claude que revise la bandeja.
+        dice dónde colocarla. Puedes editar una nota más tarde para añadirle algo o
+        corregirla. La próxima vez, dile a Claude que revise la bandeja.
       </p>
 
       {!isSupabaseConfigured && (
@@ -168,36 +336,7 @@ export default function Notes() {
           ) : (
             <ul className="space-y-2 mb-6">
               {pending.map((note) => (
-                <li
-                  key={note.id}
-                  className="rounded-lg bg-rail-800 border border-rail-700 p-3"
-                >
-                  <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
-                  {note.image_url && (
-                    <a href={note.image_url} target="_blank" rel="noreferrer">
-                      <img
-                        src={note.image_url}
-                        alt="Adjunto de la nota"
-                        className="max-h-48 rounded-lg mb-2"
-                      />
-                    </a>
-                  )}
-                  <p className="text-sm whitespace-pre-wrap mb-2">{note.body}</p>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => handleToggleProcessed(note)}
-                      className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-rail-accent"
-                    >
-                      Marcar como procesada
-                    </button>
-                    <button
-                      onClick={() => handleDelete(note)}
-                      className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-red-400"
-                    >
-                      Borrar
-                    </button>
-                  </div>
-                </li>
+                <NoteItem key={note.id} note={note} {...itemProps(note)} />
               ))}
             </ul>
           )}
@@ -209,38 +348,7 @@ export default function Notes() {
               </summary>
               <ul className="space-y-2">
                 {processed.map((note) => (
-                  <li
-                    key={note.id}
-                    className="rounded-lg bg-rail-800/50 border border-rail-700 p-3 opacity-70"
-                  >
-                    <p className="text-xs text-slate-500 mb-1">{formatDate(note.created_at)}</p>
-                    {note.image_url && (
-                      <a href={note.image_url} target="_blank" rel="noreferrer">
-                        <img
-                          src={note.image_url}
-                          alt="Adjunto de la nota"
-                          className="max-h-48 rounded-lg mb-2 opacity-70"
-                        />
-                      </a>
-                    )}
-                    <p className="text-sm whitespace-pre-wrap mb-2 line-through decoration-slate-600">
-                      {note.body}
-                    </p>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => handleToggleProcessed(note)}
-                        className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-rail-accent"
-                      >
-                        Marcar como pendiente
-                      </button>
-                      <button
-                        onClick={() => handleDelete(note)}
-                        className="text-xs rounded-lg border border-rail-700 px-2 py-1 text-slate-300 hover:text-red-400"
-                      >
-                        Borrar
-                      </button>
-                    </div>
-                  </li>
+                  <NoteItem key={note.id} note={note} struck {...itemProps(note)} />
                 ))}
               </ul>
             </details>

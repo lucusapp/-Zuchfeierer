@@ -3,6 +3,8 @@ title: "Cabina, armarios y situación de aparatos"
 summary: "Pupitre, lámparas, SCI, armarios eléctricos y dónde está cada equipo en cada coche."
 order: 3
 tags: []
+meta:
+  layout: "secciones"
 ---
 
 ## Situación de aparatos
@@ -19,34 +21,32 @@ tags: []
 
 **Coche remolque — techo**: los dos pantógrafos y pararrayos, más unidades acondicionadoras.
 
-## Cabina de conducción
-
-### Panel de mando de climatización
+## Panel de mando de climatización
 
 - 1ª y 2ª serie: interruptor rotativo general único con posiciones Alta / Media / Baja / Ventilación / Desconectado.
 - 3ª y 4ª serie: dos interruptores rotativos independientes, **SALA** y **CABINA**, con las mismas posiciones.
 
-### Otros mandos del panel frontal
+## Otros mandos del panel frontal
 
 - **Selector de freno de estacionamiento**: activa/desactiva el freno de estacionamiento de toda la composición.
 - **Selector de cambio de cabina**: mantiene en servicio puertas, alumbrado, pantógrafos y convertidores, con temporización de **15 minutos**.
 - **Pulsador de anulación del freno eléctrico**: anula el freno eléctrico del coche motor correspondiente (obliga a conducir con tensión prefijada o manual).
 
-### Caja de lámparas (señalinos blancos)
+## Caja de lámparas (señalinos blancos)
 
 - **Coche seccionado**: tenemos seccionado el convertidor de tracción (circuito de potencia) de un coche.
 - **Coche propio seccionado**: tenemos seccionado el convertidor de tracción del coche con la cabina habilitada.
 - **Freno eléctrico anulado**: llevamos el freno eléctrico de un coche anulado.
 - **Freno eléctrico coche propio anulado**: llevamos anulado el freno eléctrico del coche con la cabina habilitada.
 
-### Consola de mandos superior/inferior (cabina)
+## Consola de mandos superior/inferior (cabina)
 
 - Panel superior izquierdo: luz, panel mando climatización, selector señales, selector freno estacionamiento, selector cambio de cabina, by-pass hilo de lazo, pulsador desacople, interruptor anulación freno eléctrico, amperímetro del convertidor, caja de lámparas.
 - Consola mandos superior izquierda (comunicaciones): microteléfono, altavoz cabina, pulsador música ambiental, pulsador anulación prioridad de alarma, pulsador habla al público, pulsador habla entre cabinas, tren tierra. Para hablar con el pasaje se suele usar el **tren tierra**.
 - Consola mandos inferior izquierda: interruptor puertas (lado izq), regulador volumen megafonía, pulsador silbato, pulsador bocina, pulsadores ASFA, mando retrovisor, inversor, pulsadores DASS.
 - Consola mandos inferior central: potenciómetro, micrófono megafonía, pulsador lavacristales, caja de interruptores, llave de caja de interruptores.
 
-### Llave de caja de interruptores (numerada 1–22)
+## Llave de caja de interruptores (numerada 1–22)
 
 ![Pupitre con la caja de interruptores numerada del 1 al 22 y la llave de caja de interruptores a la derecha](vehiculos/serie-447/pupitre-caja-interruptores.webp)
 
@@ -54,9 +54,9 @@ tags: []
 2. **Convertidor estático**: pone en marcha los convertidores de toda la composición (comprobar lámpara de estado).
 3. **Compresor manual**: en *Automático* el compresor se regula por presostato; en *Manual* funciona sin regulación (el maquinista debe vigilar la presión).
 4. **Aceleración reducida**: disminuye el esfuerzo de tracción al 50%.
-5. **Tensión prefijada**: con tensión prefijada se regula el esfuerzo mediante el manipulador; se marca una velocidad objetivo y la unidad va a buscarla.
-   - Con velocidad prefijada, la primera muesca de tracción no da tracción.
-   - Se debe anular al establecer el freno de auxilio, con convertidor seccionado, o si se ha anulado el freno eléctrico.
+5. **Tensión prefijada**: modo de conducción alternativo al habitual. En vez de que el manipulador regule directamente el esfuerzo de tracción, se fija una velocidad objetivo y es la propia unidad la que busca alcanzarla y mantenerla — una especie de regulador de velocidad automático.
+   - Con este modo activado, la primera muesca de tracción del manipulador no da tracción.
+   - Hay que anularlo en tres casos: al establecer el freno de auxilio, con el convertidor seccionado, o si se ha anulado el freno eléctrico — en estas situaciones la unidad no puede seguir buscando la velocidad objetivo por su cuenta. *(a contrastar: por qué exactamente la primera muesca queda sin efecto es algo que no viene detallado en la chuleta — pendiente de que lo aclare el formador.)*
 6. **Desconexión del disyuntor.**
 7. **Conexión del disyuntor.**
 8. **Pantógrafo nº 1**: el más cercano a la cabina habilitada.
@@ -77,7 +77,7 @@ tags: []
 
 La **llave de caja de interruptores** no es un número de esta lista: es un mando aparte, a la derecha del bloque de interruptores, que activa o desactiva toda la caja (sin ella puesta, el SCI muestra "TERMINAL INACTIVO").
 
-### Lámparas (panel de lámparas)
+## Lámparas (panel de lámparas)
 
 Da información de la propia UT o de las UT acopladas. **La indicación de las lámparas predomina sobre la del SCI.**
 
@@ -89,7 +89,7 @@ Da información de la propia UT o de las UT acopladas. **La indicación de las l
 
 Indicadores de 4 manómetros: tensión de batería, presión de TFA y presión en cilindro de freno, tensión de línea (catenaria), presión de TDP.
 
-### Conmutador de freno de auxilio y panel máster
+## Conmutador de freno de auxilio y panel máster
 
 - Cambio de panel TFA (a la otra cabina).
 - Freno de auxilio (controla el freno de servicio con el palillo de freno de auxilio, actuando directamente sobre la depresión de la TFA).

@@ -30,7 +30,7 @@ Cinco paneles por lateral/coche, numerados:
   - Electroválvula selectora carga TFA convertidor/freno de auxilio: 26-Z.
   - Electroválvula corte panel de mando: 26-L.
   - Electroválvula corte panel de auxilio: 26-J.
-- **Válvula de corte/neutro/TFA (amarilla, 26L)**: una de las que se calzan (junto con la de estacionamiento 27L y la de emergencia 27G), apretando el tornillo superior, para remolcar la unidad sin batería.
+- **Válvula de corte/neutro/TFA (amarilla, 26L)**: electroválvula de corte. Se calza accionando la ruedecilla de la parte superior, hasta dejarla excitada — una de las tres que se calzan (junto con la de estacionamiento 27L y la de emergencia 27G) para remolcar la unidad sin batería cuando no es otra 447 (sin tensión de control por botonera).
 
 ## Coche motor — lado derecho
 
@@ -41,7 +41,13 @@ Las llaves de aislamiento del freno de servicio de cada bogie están en este pan
 
 ![Panel 27 con los componentes marcados: dos llaves de volante (aislamiento freno bogie I y II), una válvula de tapa ovalada (aislamiento TDP), y dos electroválvulas gemelas (freno de estacionamiento 27-L y freno de urgencia)](vehiculos/serie-447/panel-27-freno-bogie.webp)
 
-*(a contrastar)* En la foto, el componente de la izquierda del par de electroválvulas gemelas lleva una carcasa con la etiqueta **"24L"** en vez de un código del Panel 27 — probablemente una carcasa del Panel 24 montada por error de fábrica. Por posición y tipo (idéntico a la electroválvula de al lado, correctamente etiquetada 27-L), lo más probable es que ese componente sea en realidad la **electroválvula de freno de urgencia (27-G)**, no nada del Panel 24. Pendiente de confirmar en el tren — no fiarse de la etiqueta física de ese hueco.
+Identificación de cada recuadro:
+
+- 🟥 Rojo: **electroválvula freno de urgencia (27-G)**. *(a contrastar)* Figura por error la leyenda "24L" (del Panel 24) en la carcasa, cuando en realidad es la 27-G.
+- 🟩 Verde: **electroválvula freno de estacionamiento (27-L)**.
+- 🟦 Azul: *(a contrastar)* **llave aislamiento TDP (27-I)**.
+- 🟨 Amarillo (izquierda): *(a contrastar)* **llave aislamiento freno bogie I (27-A)**.
+- 🟨 Amarillo (derecha): *(a contrastar)* **llave aislamiento freno bogie II (27-A)**.
 
 ## Identificación del lado (coche remolque)
 

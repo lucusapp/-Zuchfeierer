@@ -12,6 +12,104 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (16) — Procesadas 5 notas más: acordeón en cabina-armarios, Scharfenberg/26L, Cunit
+
+**Qué se hizo:** siguiendo la regla nueva de revisar la bandeja al
+empezar sesión, se incorporaron las 5 notas pendientes restantes:
+
+- **Cabina, armarios y situación de aparatos** ahora usa
+  `meta.layout: "secciones"`, con cada "###" (panel de climatización,
+  caja de lámparas, llave de caja de interruptores, SCI, etc.)
+  promovido a epígrafe propio — pasa de un único bloque "Cabina de
+  conducción" a 11 acordeones independientes.
+- **Tensión prefijada** (en la llave de caja de interruptores) se
+  reescribió con una redacción más clara, a petición expresa del
+  usuario ("no lo tengo claro") — se mantiene el mismo contenido pero
+  explicado como "regulador de velocidad automático" en vez de la
+  frase original más telegráfica; se dejó marcado *(a contrastar)* el
+  motivo exacto de por qué la primera muesca no da tracción, porque la
+  chuleta no lo explica.
+- **Scharfenberg y remolques**: se explicó en
+  [acople-desacople.md](content/vehiculos/serie-447/acople-desacople.md)
+  que el enganche da tensión de control por la botonera entre dos 447
+  (de ahí que remolcar sin batería entre dos 447 no requiera calzar
+  electroválvulas a mano), con el caso contrario (p. ej. una Civia,
+  pines no compatibles → hay que anular botoneras) en
+  [remolques.md](content/vehiculos/serie-447/remolques.md), enlazando
+  ambas páginas entre sí. También se precisó en
+  [paneles-neumaticos.md](content/vehiculos/serie-447/paneles-neumaticos.md)
+  que la 26L se calza accionando su ruedecilla superior (dato del
+  formador, más preciso que el "apretar el tornillo" que ya había).
+- **Infraestructura (Línea de Tarragona)**: nueva sección "Cunit" en
+  [senalizacion.md](content/infraestructura/linea-tarragona/senalizacion.md),
+  entre Vilanova i la Geltrú y Sant Vicenç de Calders — ninguna salida
+  de Cunit tiene baliza previa, con el procedimiento de las dos
+  señales de salida y la desviada de lado izquierdo. Se añadió también
+  un aviso de "esperar la OT" en la sección ya existente de Vilanova.
+
+Verificado con Playwright en las 4 páginas tocadas: sin errores de
+consola, acordeón de cabina-armarios con 11 filas, enlaces cruzados
+Acople↔Remolques funcionando, Cunit bien ubicado.
+
+**Qué se decidió y por qué:** redactar cada nota con frases completas
+y ordenadas en vez de pegar el dictado literal — es justo lo que pidió
+el usuario; a partir de ahora se aplica esto por defecto al procesar
+cualquier nota de la bandeja.
+
+**Pendiente:** el usuario debe marcar como procesadas (o borrar) estas
+5 notas desde `/notas` — Claude no escribe en esa tabla. Sigue abierta
+la nota del Panel 27 (pendiente de confirmación en el tren).
+
+---
+
+## 2026-12-15 (15) — Editar notas ya guardadas (texto y foto)
+
+**Qué se hizo:** el usuario avisó de que, una vez creada una nota,
+quedaba fija — si querías añadir algo no se podía, y pidió también que
+al incorporar sus notas al contenido cuide la redacción (las escribe
+"a su manera", en bruto, sin pulir la estructura de las frases).
+
+Se añadió `editNote(id, body, image?)` a [notes.ts](src/lib/notes.ts)
+(reutiliza la subida/conversión a WebP ya existente, ahora extraída a
+`uploadNoteImage()` para no duplicarla con `addNote`). En
+[Notes.tsx](src/pages/Notes.tsx) se extrajo el render de cada nota a un
+componente `NoteItem` con un botón **"Editar"** que abre un modo edición
+in-line (textarea + opción de cambiar/añadir foto + Guardar/Cancelar),
+disponible tanto en pendientes como en procesadas. Verificado con
+Playwright: el botón abre el login si no hay sesión, igual que el resto
+de acciones.
+
+**Qué se decidió y por qué:** reemplazar texto+foto en la misma fila en
+vez de versionado/historial — es una bandeja de notas de trabajo, no
+hace falta guardar el texto anterior.
+
+---
+
+## 2026-12-13 (14) — Identificación completa de los 5 recuadros del Panel 27
+
+**Qué se hizo:** el usuario pidió acortar la explicación del "24L"
+(solo decir que figura por error la leyenda 24L cuando en realidad es
+la 27-G) e identificar también qué es cada uno de los otros 4
+recuadros de colores de la foto, no solo el rojo.
+
+Por tipo y posición se completó la identificación en
+[paneles-neumaticos.md](content/vehiculos/serie-447/paneles-neumaticos.md):
+verde = 27-L (confirmado, se lee en la foto), azul = llave aislamiento
+TDP (27-I), amarillo izquierda/derecha = llave aislamiento freno bogie
+I / II (ambas del código 27-A, que cubre los dos bogies). Verde y rojo
+quedan como antes; azul y los dos amarillos son nuevas hipótesis,
+marcadas *(a contrastar)* igual que el rojo, porque no tienen etiqueta
+legible en la foto — se dedujeron encajando los 4 códigos del Panel 27
+con los 5 huecos visibles (el quinto es el 24L mal puesto).
+
+**Qué se decidió y por qué:** lista corta con un color por línea en
+vez de un párrafo narrativo — es lo que se pidió, y además es más
+rápido de leer "para ir directo" al identificar un componente concreto
+en el tren, que es justo el objetivo del acordeón que ya tiene esta
+página.
+
+---
+
 ## 2026-12-13 (13) — Primera nota real procesada: Panel 27 con una carcasa "24L" sospechosa
 
 **Qué se hizo:** siguiendo la nueva regla de CLAUDE.md, se revisó la

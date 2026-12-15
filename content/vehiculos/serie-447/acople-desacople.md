@@ -9,6 +9,10 @@ tags: []
 
 Elementos del enganche: TFA, TDP, tubería de desenganche (cabeza del enganche), articulación, brida elástica de suspensión, dispositivo centrador, tubo intermedio.
 
+Al acoplar con otra 447, el enganche Scharfenberg une las dos unidades **mecánica, neumática y eléctricamente** a través de la botonera. La parte eléctrica da **tensión de control** entre ambas composiciones — por eso, al remolcar una 447 sin batería, no hace falta calzar manualmente ninguna electroválvula de los paneles de freno: la orden se transmite directamente por la botonera, y al dar la orden de aflojar desde la cabina útil ya se excitan solas las electroválvulas de la composición remolcada (ver [Remolques y restricciones](#/vehiculos/serie-447/remolques)).
+
+⚠️ Esto solo vale entre dos 447. Si se acopla con una unidad cuyos pines de botonera no son compatibles (p. ej. una Civia), no hay tensión de control — hay que anular las botoneras y calzar las electroválvulas a mano, como en el caso general de "remolcado por otra UT con Scharfenberg compatible".
+
 ## Desacople
 
 Se actúa desde una de las **cabinas intermedias**. Importante: hacerlo **sin** tener conectados los equipos de Alta Tensión — solo puede estar conectada la batería y el control auxiliar.

@@ -32,6 +32,8 @@ Acoplar **mecánica y neumáticamente**. La unidad útil empuja a la inútil (co
 
 Acoplar **mecánica, neumática y eléctricamente**. La unidad inútil (con batería) va por delante en el sentido de la marcha.
 
+Entre dos 447, el acoplamiento eléctrico por la botonera da **tensión de control** entre ambas composiciones (ver [Acople y desacople](#/vehiculos/serie-447/acople-desacople)) — por eso en los casos de abajo no hace falta calzar electroválvulas a mano: la orden se transmite sola por la botonera.
+
 ### Si no hay derivación en el circuito de alta
 
 Aplica cuando no existe derivación en alta tensión y el motivo del remolque obedece únicamente a falta de tracción, inutilización de los convertidores, o cualquier avería que impida continuar la marcha por sus propios medios.
@@ -67,6 +69,8 @@ Acoplar mecánica, neumática y eléctricamente.
 ⚠️ Realizar prueba de freno antes de iniciar la marcha.
 
 ## Remolcado por otra UT (con Scharfenberg compatible)
+
+Para una unidad que no es otra 447 (por ejemplo, una **Civia**): el enganche mecánico es compatible, pero los pines de la botonera no lo son, así que no hay tensión de control — hay que **anular las botoneras** y calzar las electroválvulas a mano.
 
 ### Con batería
 
