@@ -12,6 +12,30 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (17) — Foto del armario BT del coche motor
+
+**Qué se hizo:** nota nueva con solo una foto y el texto "identifica
+qué es esto y colócalo donde crees que debe figurar". La foto (un
+armario con filas de magnetotérmicos y relés/contactores, más un
+interruptor rotativo "INTERRUPTOR CIRCUITOS DE CONTROL") se intentó
+leer con zoom (recorte con `sharp`), pero las etiquetas impresas en
+verde seguían ilegibles a esa resolución — no se pudo confirmar solo
+con la imagen si era el armario del coche motor o del remolque, así
+que se le preguntó al usuario en vez de adivinar. Confirmó: coche
+motor. Se añadió la foto en
+[cabina-armarios.md](content/vehiculos/serie-447/cabina-armarios.md),
+al principio de "Armarios eléctricos — coche motor" (guardada en
+`public/content-images/vehiculos/serie-447/armario-bt-coche-motor.webp`,
+ya venía en WebP desde el navegador). Verificado con Playwright: carga
+bien dentro del acordeón, sin errores de consola.
+
+**Qué se decidió y por qué:** no forzar una identificación de los
+componentes individuales (magnetotérmicos concretos) porque la foto no
+tiene resolución suficiente para leerlos con fiabilidad — se dejó como
+foto general del armario, no como diagrama anotado.
+
+---
+
 ## 2026-12-15 (16) — Procesadas 5 notas más: acordeón en cabina-armarios, Scharfenberg/26L, Cunit
 
 **Qué se hizo:** siguiendo la regla nueva de revisar la bandeja al

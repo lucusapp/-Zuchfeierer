@@ -121,6 +121,8 @@ Con la llave de caja de interruptores inactiva: pantalla "TERMINAL INACTIVO (no 
 
 En el lado izquierdo (según sentido de la marcha) está el panel de BT del coche motor, con los magnetotérmicos de los equipos de ese coche.
 
+![Armario BT del coche motor: filas de magnetotérmicos arriba y relés/contactores debajo, con el interruptor de circuitos de control](vehiculos/serie-447/armario-bt-coche-motor.webp)
+
 - Integrales de los ventiladores del convertidor auxiliar (y de la reactancia del filtro de entrada): en caso de fallo de convertidor, una causa posible es que haya fallado el ventilador.
 - **Seccionador del convertidor del coche motor (conmutador CCOS)**: hay que **apagar la unidad** para seccionar el convertidor de ese coche motor.
 - Emergencia de refrigeración/calefacción: puentea el termostato, así que no deja de salir aire frío/caliente hasta que se normalice la emergencia.
