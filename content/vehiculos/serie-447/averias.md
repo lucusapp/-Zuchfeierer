@@ -46,6 +46,8 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 - Ir al armario BT del coche motor afectado y comprobar/rearmar los integrales de los ventiladores **1Q93** y **1Q94**, el del ventilador del cofre principal **1Q95**, y el de control **1Q10**.
 - Si no rearma, o vuelve a saltar: seccionar el convertidor auxiliar averiado para evitar los rearmes automáticos continuos. Se hace con el **conmutador CCOS** del armario BT de ese coche motor — hay que **apagar la unidad** primero para poder accionarlo. El convertidor del otro coche motor asume la carga de toda la unidad — aire acondicionado y alumbrado quedan reducidos al 50%.
 
+💡 *(a contrastar)* **CCOS**: parece ser "selector del seccionador de convertidor" (así aparece listado entre los equipos del armario de BT en [Características generales](#/vehiculos/serie-447/caracteristicas-generales)), pendiente de confirmar en el tren.
+
 ### No sube el pantógrafo
 
 **Causas:** pantógrafo seccionado eléctricamente; magnetotérmico de protección actuado; falta de aire en depósitos principales y de reserva, sin que arranque el compresor auxiliar.

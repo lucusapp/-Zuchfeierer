@@ -12,6 +12,36 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (21) — Nota de CCOS en la avería + reordenar "Convertidores y EMERCON"
+
+**Qué se hizo:** el usuario preguntó por el commutador CCOS y por la
+relación entre convertidor principal y auxiliar, y Claude confirmó que
+ya estaba documentada en
+[caracteristicas-generales.md](content/vehiculos/serie-447/caracteristicas-generales.md)
+("## Convertidores y EMERCON"). Dos cambios a partir de ahí:
+- Se añadió en [averias.md](content/vehiculos/serie-447/averias.md),
+  dentro de "Falta convertidor", una nota *(a contrastar)* con la
+  hipótesis del nombre completo de CCOS ("selector del seccionador de
+  convertidor"), tal como figura listado entre los equipos del armario
+  de BT, con enlace a la sección de origen.
+- Se reordenó "Convertidores y EMERCON" en
+  caracteristicas-generales.md: antes mezclaba en una lista plana
+  puntos sobre el Principal, el Auxiliar y las averías sin aclarar
+  primero a cuál se refería cada uno; ahora abre explicando los dos
+  convertidores y su dependencia, agrupa qué alimenta cada uno, y deja
+  las consecuencias de avería y la comprobación en el SCI al final. No
+  se añadió ningún dato nuevo, solo reorganización para que se entienda
+  a la primera lectura.
+
+**Qué se decidió y por qué:** no inventar la expansión exacta de CCOS
+ni más relación entre convertidores de la que ya constaba — todo lo
+nuevo queda marcado *(a contrastar)* o es pura reordenación de lo
+existente, pendiente de confirmación del usuario en el tren.
+
+**Pendiente:** confirmar en campo el nombre completo de CCOS.
+
+---
+
 ## 2026-12-15 (20) — Precisar cómo se secciona el convertidor en "Falta convertidor"
 
 **Qué se hizo:** el usuario notó que la avería "Falta convertidor"

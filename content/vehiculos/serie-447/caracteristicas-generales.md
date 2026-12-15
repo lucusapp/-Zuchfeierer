@@ -61,18 +61,22 @@ Ejemplo: unidad 37 (= nº de remolque) → motor par 74, motor impar 73. Remolqu
 
 ## Convertidores y EMERCON
 
-- Cada convertidor de cada coche motor alimenta a un coche y medio; entre los dos queda alimentada toda la unidad.
-- El **Convertidor Auxiliar cuelga del Convertidor Principal** a través del Circuito Intermedio: si falla el Auxiliar, el Principal sigue funcionando; si falla el Principal, el Auxiliar también deja de funcionar.
-- **EMERCON**: en caso de avería de un convertidor, hace que el otro convertidor asuma las cargas de toda la unidad.
-- El Convertidor Auxiliar es el más importante: si no entra el EMERCON se pierde la batería o el compresor, y no se puede circular.
-- **Batería** → alimentada por el convertidor auxiliar del coche motor **PAR**.
-- **Compresor** → alimentado por el convertidor auxiliar del coche motor **IMPAR**.
-- El convertidor principal/de tracción alimenta los motores de tracción y entrega alimentación al auxiliar, que alimenta: batería, compresor, aire acondicionado, iluminación.
-- Si cae un convertidor principal, cae también el auxiliar; con EMERCON, el otro grupo asume el coche y medio perdido → **tracción reducida al 50%**, y sobre el papel 50% menos de iluminación y climatización.
-- Si cae el auxiliar del coche motor **par** y no entra el EMERCON: se pierde la batería (en 10–20 minutos). No se puede circular.
-- Si cae el auxiliar del coche motor **impar** y no entra el EMERCON: se pierde el compresor → baja la TDP → frenado de Urgencia al llegar a menos de 6,5 kg/cm². No se puede circular.
+Cada coche motor lleva dos convertidores: el **Principal (de Tracción)** y el **Auxiliar (estático)**. El Auxiliar cuelga del Principal a través del circuito intermedio: **si falla el Auxiliar, el Principal sigue funcionando; si falla el Principal, el Auxiliar también deja de funcionar.**
+
+- **Convertidor Principal**: alimenta los motores de tracción de su coche, y entrega alimentación (a 2.400 Vcc) al Auxiliar de su propio coche.
+- **Convertidor Auxiliar**: da servicio a batería, compresor, aire acondicionado e iluminación. Cada uno alimenta a un coche y medio — entre los dos queda alimentada toda la unidad:
+  - **Batería** → auxiliar del coche motor **PAR**.
+  - **Compresor** → auxiliar del coche motor **IMPAR**.
+
+**EMERCON**: en caso de avería de un convertidor, hace que el convertidor superviviente del mismo tipo (en el otro coche motor) asuma las cargas de toda la unidad. El Auxiliar es el más importante de los dos para poder circular: si no entra su EMERCON se pierde la batería o el compresor y no se puede circular; si falla el Principal y entra el EMERCON, se puede seguir circulando con tracción reducida.
+
+**Consecuencias según qué falle:**
+- **Cae un Principal** (y con él, su Auxiliar): con EMERCON, el otro grupo asume el coche y medio perdido → **tracción reducida al 50%**, y sobre el papel 50% menos de iluminación y climatización.
+- **Cae el Auxiliar del coche motor PAR** y no entra el EMERCON: se pierde la batería (en 10–20 minutos). No se puede circular.
+- **Cae el Auxiliar del coche motor IMPAR** y no entra el EMERCON: se pierde el compresor → baja la TDP → frenado de urgencia al llegar a menos de 6,5 kg/cm². No se puede circular.
 - Si se abre el **Disyuntor extrarrápido**, no se puede circular aunque vaya en doble composición.
-- Para confirmar que ha entrado el EMERCON, en el SCI deben aparecer juntas: **B: CONVERTI** y **S: EMERCON**. Si además cae el convertidor principal, aparece también **B: TRACCIÓN**. Una avería de convertidor también puede aparecer como **CON SIBAS**.
+
+**Confirmar que ha entrado el EMERCON**: en el SCI deben aparecer juntas **B: CONVERTI** y **S: EMERCON**. Si además cae el convertidor principal, aparece también **B: TRACCIÓN**. Una avería de convertidor también puede aparecer como **CON SIBAS**.
 
 ## Tensiones de la unidad
 
