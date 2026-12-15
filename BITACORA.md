@@ -12,6 +12,26 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (18) — Limitar la altura de las imágenes de contenido
+
+**Qué se hizo:** la foto del armario BT (vertical, 1600×2843) se veía
+desproporcionadamente grande en la página — ocupaba casi toda la
+pantalla antes de llegar al texto. Causa: `ContentImage` en
+[DocPage.tsx](src/pages/DocPage.tsx) solo limitaba el ancho
+(`max-w-full`), sin tope de alto, así que una foto vertical de móvil
+se renderizaba a su alto completo. Se añadió `max-h-[420px] mx-auto
+block` — las fotos muy altas (como la del armario) ahora se ven con
+un tamaño razonable y centradas; los diagramas apaisados (como el del
+pupitre) no cambian, porque ya estaban por debajo de ese límite.
+Verificado con Playwright en ambos casos.
+
+**Qué se decidió y por qué:** cambio global en el componente, no solo
+para esta imagen — cualquier foto vertical que se suba en el futuro
+(desde el móvil, vía notas o subida directa) tendrá el mismo problema
+si no se limita aquí.
+
+---
+
 ## 2026-12-15 (17) — Foto del armario BT del coche motor
 
 **Qué se hizo:** nota nueva con solo una foto y el texto "identifica

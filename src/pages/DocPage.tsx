@@ -123,7 +123,7 @@ function ContentImage(props: { src?: string; alt?: string }) {
       src={url}
       alt={props.alt ?? ''}
       loading="lazy"
-      className="rounded-lg border border-rail-700 my-3 max-w-full"
+      className="rounded-lg border border-rail-700 my-3 max-w-full max-h-[420px] mx-auto block"
     />
   )
 }
