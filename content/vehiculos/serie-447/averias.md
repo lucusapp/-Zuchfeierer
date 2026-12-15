@@ -34,6 +34,18 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 - Verificar: interruptor de apertura del disyuntor; tracción/freno en neutro; batería por encima de 60V; magnetotérmicos de control **1Q90** (armario BT CM) y mando del disyuntor **2Q80** (armario BT CR).
 - Si no se soluciona: anular freno eléctrico; seccionar convertidor (apagar la UT, seccionar el convertidor del coche motor con el problema desde su armario BT — quitar la velocidad prefijada para poder tener tracción). Si sigue sin resolverse, normalizar freno eléctrico y convertidor, y probar desde el otro coche motor.
 
+### Falta convertidor (ventilador del convertidor auxiliar averiado)
+
+**Cómo se detecta en cabina:**
+- Lámpara de aviso "Falta Convertidor" encendida (o "Falta Convertidor Propio" si es el del coche desde el que conduces).
+- El amperímetro del coche motor averiado no indica intensidad (aguja a cero).
+- El SCI avisa de avería en el convertidor auxiliar (ACU) o en su ventilación.
+- La tracción se mantiene normal en ambos coches motores (el dinamómetro marca en ambos), pero se oyen cortes y reintentos de rearme automático del convertidor cada pocos segundos.
+
+**Qué hacer:**
+- Ir al armario BT del coche motor afectado y comprobar/rearmar los integrales de los ventiladores **1Q93** y **1Q94**, el del ventilador del cofre principal **1Q95**, y el de control **1Q10**.
+- Si no rearma, o vuelve a saltar: seccionar el convertidor auxiliar averiado para evitar los rearmes automáticos continuos. El convertidor del otro coche motor asume la carga de toda la unidad — aire acondicionado y alumbrado quedan reducidos al 50%.
+
 ### No sube el pantógrafo
 
 **Causas:** pantógrafo seccionado eléctricamente; magnetotérmico de protección actuado; falta de aire en depósitos principales y de reserva, sin que arranque el compresor auxiliar.

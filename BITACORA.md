@@ -12,6 +12,30 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-15 (19) — Nueva avería: "Falta convertidor" (ventilador averiado)
+
+**Qué se hizo:** nota nueva con la descripción detallada (síntomas +
+qué hacer) de la avería por fallo del ventilador del convertidor
+auxiliar — ampliaba mucho la única línea que ya había sobre esto en
+`cabina-armarios.md` (solo mencionaba el magnetotérmico, sin síntomas
+ni procedimiento). Por su estructura (síntomas en cabina + acción),
+se creó como avería nueva en
+[averias.md](content/vehiculos/serie-447/averias.md) → categoría
+Eléctricas, en vez de ampliar la lista de `cabina-armarios.md`, seguido
+del mismo patrón que el resto de averías de la página (detección +
+qué hacer). Se dejó un enlace desde `cabina-armarios.md` hacia esta
+avería, igual que ya se hace en otras páginas. Verificado con
+Playwright: aparece en la rejilla de Eléctricas (ahora 4) y se
+despliega bien.
+
+**Qué se decidió y por qué:** el contenido de "síntomas + acción" es
+exactamente el patrón de una avería, no de una descripción de
+situación de aparatos — así se mantiene la averías.md como el único
+sitio de consulta rápida en caso de fallo, en vez de dispersar el
+procedimiento en la página de cabina.
+
+---
+
 ## 2026-12-15 (18) — Limitar la altura de las imágenes de contenido
 
 **Qué se hizo:** la foto del armario BT (vertical, 1600×2843) se veía
