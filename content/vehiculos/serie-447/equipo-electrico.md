@@ -7,9 +7,16 @@ tags: []
 
 ## Servicios auxiliares
 
-La alimentación de 380 Vca/50 Hz se hace mediante **dos convertidores estáticos idénticos**, de funcionamiento independiente, alimentados a 2.400 Vcc desde el circuito intermedio del convertidor principal.
+El convertidor estático transforma los **3.000 Vcc** que bajan de la catenaria en las tensiones que usan los servicios auxiliares: **380 Vca** trifásica (aire acondicionado, compresores) y **72 Vcc** (batería, alumbrado, control). La alimentación de 380 Vca/50 Hz se hace mediante **dos convertidores estáticos idénticos**, de funcionamiento independiente, alimentados a 2.400 Vcc desde el circuito intermedio del convertidor principal.
 
-El control del convertidor estático protege frente a cortocircuito, sobrecorriente, sobrecargas, y averías del filtro de entrada, chopper o inversor. Ante cortocircuito en la salida, el equipo hace automáticamente hasta **tres intentos** de reenganche/arranque antes de desconectar el convertidor si la avería persiste.
+**Qué protege:**
+- Hacia los consumos del tren: cortocircuito/sobrecorriente (p. ej. un cable de un motor auxiliar haciendo masa) y sobrecarga (varios equipos pidiendo a la vez más potencia de la que puede dar de forma continuada).
+- Sus propias etapas internas: **filtro de entrada** (bobinas y condensadores que absorben los picos de los 3.000 V de catenaria, por ejemplo al pasar zonas neutras o por rebotes del pantógrafo), **chopper** (rebaja esos 3.000 V a una tensión continua más baja y estable) e **inversor** (convierte esa continua en los 380 Vca/50 Hz finales).
+
+**Por qué reengancha hasta tres veces:** en vía son frecuentes los fallos momentáneos (un pico de tensión en un seccionador, humedad, el arranque brusco de un compresor), y perder el convertidor estático es crítico — se va la climatización, parte del alumbrado, el compresor principal (y con él, con el tiempo, el aire de frenos) y la carga de batería. Por eso, ante un cortocircuito en la salida, el equipo:
+1. Corta la corriente al instante, para no quemar sus módulos electrónicos (GTO/IGBT).
+2. Reintenta el arranque automáticamente, hasta **tres veces** — si el fallo era pasajero, el tren sigue dando servicio sin que se note.
+3. Si al tercer intento el cortocircuito sigue presente, entiende que hay un elemento dañado: desconecta y bloquea el convertidor, y avisa en el pupitre/monitor de cabina. A partir de ahí, toca actuar — ver [Averías → Falta convertidor](#/vehiculos/serie-447/averias).
 
 Los convertidores estáticos alimentan:
 - Motor Compresor Principal.

@@ -31,6 +31,7 @@ meta:
 - **Selector de freno de estacionamiento**: activa/desactiva el freno de estacionamiento de toda la composición.
 - **Selector de cambio de cabina**: mantiene en servicio puertas, alumbrado, pantógrafos y convertidores, con temporización de **15 minutos**.
 - **Pulsador de anulación del freno eléctrico**: anula el freno eléctrico del coche motor correspondiente (obliga a conducir con tensión prefijada o manual).
+- **Maneta de enclavamiento de las pestañas del pupitre**: al desenclavarla, desactiva la conexión de la batería — si no queda bien colocada, la batería se puede ir descargando sin que se note de inmediato. Ver [Averías → Se descarga la batería](#/vehiculos/serie-447/averias).
 
 ## Caja de lámparas (señalinos blancos)
 

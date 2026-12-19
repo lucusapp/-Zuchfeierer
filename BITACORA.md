@@ -12,6 +12,134 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-19 (26) — Regla en CLAUDE.md: comprobar git al empezar sesión (multi-entorno)
+
+**Qué se hizo:** el usuario preguntó cómo saber si un cambio quedó
+commiteado/pusheado, a raíz de trabajar el proyecto desde más de un
+sitio (este Codespace de GitHub y una sesión de Claude Code en la
+nube) — cada entorno tiene su propia copia del repositorio, sin
+visibilidad entre sí hasta que hay un push de por medio. Se añadió una
+nueva sección a [CLAUDE.md](CLAUDE.md), "Estado de git al empezar
+sesión", con el mismo patrón que la bandeja de notas: al principio de
+cualquier sesión nueva (Codespace o nube), comprobar `git status` +
+`git fetch` + comparar `HEAD` contra `origin/main` en ambos sentidos, y
+avisar al usuario si hay algo sin commitear/pushear de una sesión
+anterior, o si `origin/main` tiene cambios de otro sitio que esta
+copia no tiene (en cuyo caso, hacer `git pull`).
+
+**Qué se decidió y por qué:** poner la regla en CLAUDE.md en vez de
+una herramienta aparte, porque al estar en el propio repositorio
+cualquier sesión de Claude Code que lo abra (sea Codespace o nube) la
+lee automáticamente — una sola regla cubre ambos entornos sin tener
+que duplicar nada. Importante: esto resuelve "¿tengo algo pendiente en
+el sitio donde estoy ahora?", pero no permite mirar dentro de otra
+sesión activa en otro entorno mientras ambas están abiertas a la vez —
+eso sigue sin ser visible hasta que esa otra sesión hace push.
+
+**Pendiente:** la primera vez que se abra la sesión de la nube después
+de este cambio, hace falta un `git pull` manual (o simplemente pedirle
+que lo haga) para que esa copia reciba este CLAUDE.md actualizado y,
+con él, el contenido nuevo de esta sesión (averías, cabina-armarios,
+equipo eléctrico). A partir de ahí, la regla ya se autoaplica sola en
+cada sesión siguiente.
+
+---
+
+## 2026-12-19 (25) — Explicar protección y reenganche del convertidor estático en "Equipo eléctrico"
+
+**Qué se hizo:** el usuario trajo una explicación detallada de cómo se
+protege el convertidor estático y por qué hace hasta tres reenganches
+automáticos antes de bloquearse, pidiendo explícitamente que **no**
+fuera en `averias.md` ("averías tiene que ser un apartado para
+solucionar el problema"), sino en Equipo eléctrico. Se amplió "##
+Servicios auxiliares" en
+[equipo-electrico.md](content/vehiculos/serie-447/equipo-electrico.md)
+con: qué transforma el convertidor (3.000 Vcc de catenaria → 380 Vca +
+72 Vcc), qué protege (hacia los consumos vs. sus propias etapas:
+filtro de entrada, chopper, inversor), y la lógica de los 3 intentos
+de reenganche antes de bloquearse definitivamente — con enlace final a
+Averías → Falta convertidor para la parte de actuación.
+
+**Qué se decidió y por qué:** reforzar la separación de
+responsabilidades entre páginas que ya pedía el usuario — Equipo
+eléctrico para entender el porqué, Averías solo para el qué hacer — en
+vez de duplicar la explicación larga dentro de la avería.
+
+---
+
+## 2026-12-19 (24) — Detallar el procedimiento de seccionamiento en "Falta convertidor"
+
+**Qué se hizo:** el usuario amplió el paso de seccionamiento con un
+procedimiento numerado de 3 pasos. El paso 1 tal como lo dictó
+("interruptor de palanca Convertidor Estático en cabina, sin apagar la
+unidad") contradecía lo que ya figuraba en la chuleta original
+(`cabina-armarios.md`: "hay que apagar la unidad para seccionar el
+convertidor"). El usuario resolvió la contradicción: **la chuleta
+(el PDF) manda** — se mantiene "apagar la unidad" como paso 1, y se
+conservan los pasos 2 y 3 del procedimiento dictado (magnetotérmico
+**1Q10** + seccionador de aislamiento del ACU/**CCOS** en el armario
+BT → encender de nuevo y comprobar el 50%). Resultado final en
+[averias.md](content/vehiculos/serie-447/averias.md).
+
+**Qué se decidió y por qué:** ante una contradicción entre una fuente
+ya transcrita de la chuleta y una nota dictada después, prevalece la
+chuleta — es la referencia del usuario para el examen/manual, mientras
+que la nota dictada pudo mezclar terminología de otra fuente. Se
+mantiene la hipótesis *(a contrastar)* de que el nombre completo de
+CCOS es "selector del seccionador de convertidor", pendiente de
+confirmar en el tren.
+
+---
+
+## 2026-12-19 (23) — Ampliar "Falta convertidor": distinguir Auxiliar (ACU) de Tracción (TCU)
+
+**Qué se hizo:** el usuario amplió la nota original de "Falta
+convertidor" con un bloque nuevo que no estaba recogido: cómo
+distinguir, por los síntomas, si la avería es del convertidor Auxiliar
+(ACU — tracción normal en ambos coches, pero cae el amperímetro y
+parte de alumbrado/clima) o del convertidor de Tracción (TCU —
+dinamómetro a cero en el coche averiado, 50% menos de tracción/freno
+eléctrico, pero los auxiliares siguen con normalidad). Se incorporó en
+[averias.md](content/vehiculos/serie-447/averias.md), y se quitó
+"(ventilador del convertidor auxiliar averiado)" del título de la
+avería (ya no es solo ese caso) dejando claro en el propio texto que
+el procedimiento de rearme de integrales es específico del fallo de
+ventiladores del Auxiliar.
+
+**Qué se decidió y por qué:** no inventar qué hacer ante un fallo del
+convertidor de Tracción (TCU) — el usuario no lo ha dictado y no
+constaba antes en ningún sitio del proyecto; queda sin procedimiento
+de actuación hasta que llegue esa información.
+
+---
+
+## 2026-12-19 (22) — Nueva avería: "Se descarga la batería" (maneta de enclavamiento)
+
+**Qué se hizo:** se procesó la nota pendiente del 16/12 sobre la
+maneta de enclavamiento de las pestañas del pupitre: al desenclavar
+desactiva la conexión de la batería, y si no queda bien colocada la
+batería se va descargando (supervisor de batería salta al bajar de 72
+a 65 Vcc). Se añadió como avería nueva en
+[averias.md](content/vehiculos/serie-447/averias.md), justo después de
+"No conecta la batería" (tema relacionado: mismo armario del
+supervisor de batería), con el procedimiento de modo manual/automático
+que dictó el usuario. Se añadió también una referencia a la maneta en
+[cabina-armarios.md](content/vehiculos/serie-447/cabina-armarios.md)
+("Otros mandos del panel frontal"), con enlace cruzado a la avería.
+
+**Qué se decidió y por qué:** marcar *(a contrastar)* el mecanismo
+exacto de la causa (la redacción original de la nota no deja del todo
+claro en qué momento queda mal colocada la maneta) — se mantiene el
+procedimiento de actuación tal cual lo dictó el usuario, que sí es
+claro, y se deja pendiente solo la explicación de la causa.
+
+**Nota:** el usuario pegó además el texto completo de la avería "Falta
+convertidor" pidiendo añadirlo a Averías — se comprobó que ya estaba
+incorporado desde la sesión anterior (entradas 19–21), no hizo falta
+ningún cambio ahí.
+
+---
+
 ## 2026-12-15 (21) — Nota de CCOS en la avería + reordenar "Convertidores y EMERCON"
 
 **Qué se hizo:** el usuario preguntó por el commutador CCOS y por la

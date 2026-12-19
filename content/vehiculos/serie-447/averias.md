@@ -20,6 +20,20 @@ Comprobar magnetotérmicos del armario BT del CR:
 
 Poner el selector del supervisor de batería en manual. Recordar devolverlo a **AUTO** una vez la unidad esté en marcha y con tensión adecuada (72 Vcc).
 
+### Se descarga la batería (maneta de enclavamiento del pupitre mal colocada)
+
+**Causa:** *(a contrastar: pendiente de precisar el mecanismo exacto)* la maneta de enclavamiento de las pestañas del pupitre de conducción, al desenclavar, desactiva la conexión de la batería — si no queda bien colocada, la batería se puede ir descargando sin que se note de inmediato.
+
+**Cómo se detecta:**
+- Al desenclavar, las lámparas no se iluminan y el voltímetro de batería no marca carga completa.
+- La batería trabaja a **72 Vcc**; si la tensión baja hasta **65 Vcc**, salta el supervisor de batería para evitar que se descargue del todo.
+
+**Qué hacer:**
+1. Enclavar bien la maneta.
+2. Ir al coche remolque, al armario del supervisor de batería, y ponerlo en modo **manual**.
+3. Volver a la cabina y encender la unidad normalmente.
+4. Una vez arrancada, volver al armario del supervisor de batería y devolverlo a **automático**, para que la batería pueda cargarse.
+
 ### No cierra el disyuntor
 
 **Caso 1 — acabamos de hacer un cambio de cabina:**
@@ -34,17 +48,25 @@ Poner el selector del supervisor de batería en manual. Recordar devolverlo a **
 - Verificar: interruptor de apertura del disyuntor; tracción/freno en neutro; batería por encima de 60V; magnetotérmicos de control **1Q90** (armario BT CM) y mando del disyuntor **2Q80** (armario BT CR).
 - Si no se soluciona: anular freno eléctrico; seccionar convertidor (apagar la UT, seccionar el convertidor del coche motor con el problema desde su armario BT — quitar la velocidad prefijada para poder tener tracción). Si sigue sin resolverse, normalizar freno eléctrico y convertidor, y probar desde el otro coche motor.
 
-### Falta convertidor (ventilador del convertidor auxiliar averiado)
+### Falta convertidor
 
 **Cómo se detecta en cabina:**
 - Lámpara de aviso "Falta Convertidor" encendida (o "Falta Convertidor Propio" si es el del coche desde el que conduces).
 - El amperímetro del coche motor averiado no indica intensidad (aguja a cero).
 - El SCI avisa de avería en el convertidor auxiliar (ACU) o en su ventilación.
-- La tracción se mantiene normal en ambos coches motores (el dinamómetro marca en ambos), pero se oyen cortes y reintentos de rearme automático del convertidor cada pocos segundos.
+- Se oyen cortes y reintentos de rearme automático del convertidor cada pocos segundos.
 
-**Qué hacer:**
+**Cómo distinguir si falla el Auxiliar (ACU) o el de Tracción (TCU):**
+- **Auxiliar (ACU):** el dinamómetro marca tracción en ambos coches motores (el tren sigue traccionando al 100%), pero cae la indicación del amperímetro del coche averiado y se apaga parte del alumbrado/aire acondicionado.
+- **Tracción (TCU):** el dinamómetro cae a cero en el coche motor averiado — se pierde el 50% de tracción/freno eléctrico de la unidad — pero los servicios auxiliares (aire acondicionado y alumbrado) siguen funcionando con normalidad.
+
+**Qué hacer (fallo de ventiladores del Auxiliar):**
 - Ir al armario BT del coche motor afectado y comprobar/rearmar los integrales de los ventiladores **1Q93** y **1Q94**, el del ventilador del cofre principal **1Q95**, y el de control **1Q10**.
-- Si no rearma, o vuelve a saltar: seccionar el convertidor auxiliar averiado para evitar los rearmes automáticos continuos. Se hace con el **conmutador CCOS** del armario BT de ese coche motor — hay que **apagar la unidad** primero para poder accionarlo. El convertidor del otro coche motor asume la carga de toda la unidad — aire acondicionado y alumbrado quedan reducidos al 50%.
+
+**Si no rearma, o vuelve a saltar — procedimiento de seccionamiento:**
+1. **Apagar la unidad** (procedimiento de parada), para dejar el convertidor sin tensión de mando.
+2. Ir al armario BT del coche motor averiado: abrir el magnetotérmico de control **1Q10** y accionar el seccionador/conmutador de aislamiento del convertidor auxiliar (ACU) — el **conmutador CCOS** — en el armario BT o cofre según subserie.
+3. Encender de nuevo la unidad y comprobar que el convertidor auxiliar del otro coche motor asume toda la carga (aire acondicionado y alumbrado quedarán reducidos al 50%).
 
 💡 *(a contrastar)* **CCOS**: parece ser "selector del seccionador de convertidor" (así aparece listado entre los equipos del armario de BT en [Características generales](#/vehiculos/serie-447/caracteristicas-generales)), pendiente de confirmar en el tren.
 
