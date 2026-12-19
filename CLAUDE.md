@@ -60,13 +60,9 @@ que la marque o la borre él mismo desde la app.
 
 ## Estado de git al empezar sesión
 
-Este proyecto se trabaja desde más de un sitio (por ejemplo, un Codespace de
-GitHub y una sesión de Claude Code en la nube) — cada uno con su propia
-copia del repositorio, sin visibilidad sobre lo que pasa en la otra hasta
-que hay un push de por medio.
-
 Al principio de cada sesión nueva (antes de que el usuario pida nada en
-concreto), comprueba el estado de git:
+concreto), comprueba el estado de git — por si quedó algo pendiente de una
+sesión anterior en este mismo Codespace:
 
 ```bash
 git status --short
@@ -76,10 +72,9 @@ git log HEAD..origin/main --oneline   # commits remotos que esta copia no tiene
 ```
 
 - Si hay cambios sin commitear o commits locales sin pushear: avisa al
-  usuario antes de seguir — puede ser trabajo de una sesión anterior en
-  este mismo sitio que se quedó a medias — y ofrécete a terminarlo
-  (commit + push) antes de atender lo nuevo.
-- Si `origin/main` tiene commits que esta copia no tiene: avisa de que hay
-  cambios subidos desde otro sitio (probablemente otra sesión) y haz
-  `git pull` antes de seguir, para partir siempre del estado más reciente
-  y no trabajar sobre una versión desactualizada del proyecto.
+  usuario antes de seguir — puede ser trabajo de una sesión anterior que se
+  quedó a medias — y ofrécete a terminarlo (commit + push) antes de atender
+  lo nuevo.
+- Si `origin/main` tiene commits que esta copia no tiene (por ejemplo, un
+  cambio hecho directamente desde GitHub): haz `git pull` antes de seguir,
+  para no trabajar sobre una versión desactualizada del proyecto.

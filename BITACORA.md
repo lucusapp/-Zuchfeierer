@@ -12,6 +12,31 @@ en los mensajes o en los commits va marcado como **(deducido)**.
 
 ---
 
+## 2026-12-19 (27) — Corrección: el escenario "multi-entorno" era de otra aplicación
+
+**Qué se hizo:** el usuario aclaró que la preocupación por "dos
+sesiones abiertas" (Codespace + sesión de Claude Code en la nube) que
+dio origen a la entrada (26) era en realidad sobre **otra aplicación**,
+no sobre Maquinista App — confirmó explícitamente que este proyecto
+solo se trabaja desde este Codespace. Se simplificó la sección "Estado
+de git al empezar sesión" de
+[CLAUDE.md](CLAUDE.md): se quitó la mención a "sesión en la nube" y el
+motivo de fondo (dos copias del repo sin visibilidad entre sí), y se
+dejó como lo que de verdad aporta valor aquí — comprobar al empezar si
+quedó algo sin commitear/pushear de una sesión anterior en este mismo
+Codespace, o si `origin/main` tiene cambios que esta copia no tiene
+(p. ej. una edición hecha directamente en GitHub). El comando de
+comprobación (`git status` + `git fetch` + los dos `git log` de
+comparación) no cambia, solo el porqué y el ámbito.
+
+**Qué se decidió y por qué:** no dejar una regla en CLAUDE.md basada en
+una premisa falsa sobre cómo se usa este proyecto — aunque el comando
+en sí era inofensivo y seguiría funcionando igual, la explicación
+habría confundido a cualquiera que leyera CLAUDE.md más adelante
+pensando que este repo sí se trabaja desde dos sitios a la vez.
+
+---
+
 ## 2026-12-19 (26) — Regla en CLAUDE.md: comprobar git al empezar sesión (multi-entorno)
 
 **Qué se hizo:** el usuario preguntó cómo saber si un cambio quedó
